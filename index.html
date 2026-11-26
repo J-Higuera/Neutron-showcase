@@ -15,8 +15,20 @@
     <title>NEUTRON — 7 Worlds in Orbit</title>
     <script type="module" crossorigin src="./assets/index-Bv7M8lNQ.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-Ws9zW9L5.css">
+    <link rel="stylesheet" href="./portfolio-loader.css">
   </head>
   <body>
     <div id="root"></div>
+    <div id="site-loader" class="site-loader">
+        <div class="loader-inner">
+            <div class="loader-ring"></div>
+            <p>Loading portfolio…</p>
+        </div>
+    </div>
+    <button id="showcase-load-cancel" type="button">Cancel loading</button>
+    <p id="showcase-load-status" role="status">Loading Neutron Showcase…</p>
+    <section id="showcase-load-failure" role="alert" hidden><h1 tabindex="-1">Showcase could not load</h1><p>Please <a href="">reload this page</a> or <a href="https://juanh-portfolio.netlify.app/">return to the portfolio</a>.</p></section>
+    <noscript><style>#site-loader, #showcase-load-cancel { display: none !important; }</style><p>Neutron Showcase needs JavaScript. Enable it and reload, or <a href="https://juanh-portfolio.netlify.app/">return to the portfolio</a>.</p></noscript>
+    <script src="./portfolio-loader.js"></script>
   </body>
 </html>
