@@ -222,19 +222,46 @@ export default function PulsarHero() {
       return k * k * (3 - 2 * k);
     };
 
+    // This component exclusively owns its GL context. Retain submitted values
+    // so unchanged uniforms and glow text do not cross the browser/GL boundary.
+    // Time, pulse math, parallax easing, RNG, resolution and draw cadence stay intact.
+    let lastAspect;
+    let lastDpr;
+    let lastPulse;
+    let lastX;
+    let lastY;
+    let lastGlow;
     const draw = now => {
       const t = reduced ? 7.0 : (now - t0) / 1000;
       eased.x += (target.x - eased.x) * 0.04;
       eased.y += (target.y - eased.y) * 0.04;
       const pulse = reduced ? 0 : smooth(0.988, 0.9995, beamDot(t));
-      if (glow) glow.style.opacity = (pulse * 0.55).toFixed(3);
+      const glowOpacity = (pulse * 0.55).toFixed(3);
+      if (glow && glowOpacity !== lastGlow) {
+        glow.style.opacity = glowOpacity;
+        lastGlow = glowOpacity;
+      }
 
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(uTime, t);
-      gl.uniform1f(uAspect, canvas.width / Math.max(1, canvas.height));
-      gl.uniform1f(uPulse, pulse);
-      gl.uniform2f(uParallax, eased.x, eased.y);
-      gl.uniform1f(uDpr, dpr);
+      const aspect = canvas.width / Math.max(1, canvas.height);
+      if (aspect !== lastAspect) {
+        gl.uniform1f(uAspect, aspect);
+        lastAspect = aspect;
+      }
+      if (pulse !== lastPulse) {
+        gl.uniform1f(uPulse, pulse);
+        lastPulse = pulse;
+      }
+      if (eased.x !== lastX || eased.y !== lastY) {
+        gl.uniform2f(uParallax, eased.x, eased.y);
+        lastX = eased.x;
+        lastY = eased.y;
+      }
+      if (dpr !== lastDpr) {
+        gl.uniform1f(uDpr, dpr);
+        lastDpr = dpr;
+      }
       gl.drawArrays(gl.POINTS, 0, PARTICLE_COUNT);
     };
 

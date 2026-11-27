@@ -407,6 +407,7 @@ class App {
     this.onResize();
     this.createGeometry();
     this.createMedias(items, bend, textColor, borderRadius, font);
+    this.boundUpdate = this.update.bind(this);
     this.update();
     this.addEventListeners();
   }
@@ -576,7 +577,7 @@ class App {
     // NEUTRON patch: skip the whole frame while off-screen (isVisible is
     // maintained by the observer added in addEventListeners).
     if (this.isVisible === false) {
-      this.raf = window.requestAnimationFrame(this.update.bind(this));
+      this.raf = window.requestAnimationFrame(this.boundUpdate);
       return;
     }
     this.scroll.current = lerp(this.scroll.current, this.scroll.target, this.scroll.ease);
@@ -586,7 +587,7 @@ class App {
     }
     this.renderer.render({ scene: this.scene, camera: this.camera });
     this.scroll.last = this.scroll.current;
-    this.raf = window.requestAnimationFrame(this.update.bind(this));
+    this.raf = window.requestAnimationFrame(this.boundUpdate);
   }
   addEventListeners() {
     this.boundOnResize = this.onResize.bind(this);

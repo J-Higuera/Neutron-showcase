@@ -36,10 +36,12 @@ const Magnet = ({
 
         const offsetX = (e.clientX - centerX) / magnetStrength;
         const offsetY = (e.clientY - centerY) / magnetStrength;
-        setPosition({ x: offsetX, y: offsetY });
+        setPosition(previous => previous.x === offsetX && previous.y === offsetY
+          ? previous : { x: offsetX, y: offsetY });
       } else {
         setIsActive(false);
-        setPosition({ x: 0, y: 0 });
+        setPosition(previous => previous.x === 0 && previous.y === 0
+          ? previous : { x: 0, y: 0 });
       }
     };
 

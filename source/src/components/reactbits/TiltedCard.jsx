@@ -52,12 +52,15 @@ export default function TiltedCard({
     rotateX.set(rotationX);
     rotateY.set(rotationY);
 
-    x.set(e.clientX - rect.left);
-    y.set(e.clientY - rect.top);
-
-    const velocityY = offsetY - lastY;
-    rotateFigcaption.set(-velocityY * 0.6);
-    setLastY(offsetY);
+    // Hidden tooltips have no consumer for pointer/velocity updates. Keep the
+    // visible card springs above unchanged, including their input cadence.
+    if (showTooltip) {
+      x.set(e.clientX - rect.left);
+      y.set(e.clientY - rect.top);
+      const velocityY = offsetY - lastY;
+      rotateFigcaption.set(-velocityY * 0.6);
+      setLastY(offsetY);
+    }
   }
 
   function handleMouseEnter() {
