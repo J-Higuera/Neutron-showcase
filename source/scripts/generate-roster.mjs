@@ -16,7 +16,6 @@ assertRequiredFields(sourceArtifacts, 'deployArtifacts');
 const generated = {
   provenance: {
     source: 'deploy-clone',
-    deployRoot,
     publicBaseUrl,
     generationCommand: 'npm run generate:roster',
     generatedAt: new Date().toISOString(),

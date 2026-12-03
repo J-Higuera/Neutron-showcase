@@ -1,10 +1,9 @@
 {
   "provenance": {
     "source": "deploy-clone",
-    "deployRoot": "/home/neutron/state/deploy/J-Higuera__Neutron-showcase",
     "publicBaseUrl": "https://j-higuera.github.io/Neutron-showcase",
     "generationCommand": "npm run generate:roster",
-    "generatedAt": "2026-08-25T01:40:52.927Z",
+    "generatedAt": "2026-12-03T08:11:39.190Z",
     "preservedFields": [
       "name",
       "title",
@@ -79,18 +78,18 @@
       "proofNote": "Title and URL verified from the deployed showcase clone."
     },
     {
-      "name": "AUREL — Museum of Dimensional Craft",
-      "title": "AUREL — Museum of Dimensional Craft",
-      "slug": "aurel-dimensional-craft",
-      "folder": "aurel-dimensional-craft",
-      "href": "https://j-higuera.github.io/Neutron-showcase/aurel-dimensional-craft/",
+      "name": "3D Model Viewer — The Material Workbench",
+      "title": "3D Model Viewer — The Material Workbench",
+      "slug": "3d-model-viewer",
+      "folder": "3d-model-viewer",
+      "href": "./3d-model-viewer/",
       "category": "Gallery",
-      "premise": "A museum for high-fidelity digital objects — six works on view, printed stills, a live inspection room.",
-      "mood": "Graphite halls, Klein-blue wayfinding, plaques measured from the files themselves.",
-      "motif": "vitrine",
-      "shape": "plinth",
-      "state": "Public deploy",
-      "proofNote": "Title and URL verified from the deployed showcase clone."
+      "premise": "Inspect seven 3D objects or open your own model on a material workbench.",
+      "mood": "Choose an object, turn it in the light, and compare its surfaces.",
+      "motif": "material",
+      "shape": "workbench",
+      "state": "Interactive viewer",
+      "proofNote": "The viewer is bundled with this Site Showcase revision."
     },
     {
       "name": "Kiln &amp; Clay | Portland Ceramics Studio",

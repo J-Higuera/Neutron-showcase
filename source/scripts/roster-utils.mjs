@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-export const deployRoot = '/home/neutron/state/deploy/J-Higuera__Neutron-showcase';
+export const deployRoot = fileURLToPath(new URL('../../', import.meta.url));
 export const publicBaseUrl = 'https://j-higuera.github.io/Neutron-showcase';
 
 export const requiredFields = [
@@ -62,14 +63,14 @@ export const publicWorlds = [
     proofNote: 'Title and URL verified from the deployed showcase clone.',
   },
   {
-    folder: 'aurel-dimensional-craft',
+    folder: '3d-model-viewer',
     category: 'Gallery',
-    premise: 'A museum for high-fidelity digital objects — six works on view, printed stills, a live inspection room.',
-    mood: 'Graphite halls, Klein-blue wayfinding, plaques measured from the files themselves.',
-    motif: 'vitrine',
-    shape: 'plinth',
-    state: 'Public deploy',
-    proofNote: 'Title and URL verified from the deployed showcase clone.',
+    premise: 'Inspect seven 3D objects or open your own model on a material workbench.',
+    mood: 'Choose an object, turn it in the light, and compare its surfaces.',
+    motif: 'material',
+    shape: 'workbench',
+    state: 'Interactive viewer',
+    proofNote: 'The viewer is bundled with this Site Showcase revision.',
   },
   {
     folder: 'kiln-clay-portland',
@@ -111,7 +112,7 @@ export function readDeployArtifacts() {
       throw new Error(`Missing deployed index.html for ${world.folder}`);
     }
     const title = readPageTitle(world.folder);
-    const href = `${publicBaseUrl}/${world.folder}/`;
+    const href = world.folder === '3d-model-viewer' ? `./${world.folder}/` : `${publicBaseUrl}/${world.folder}/`;
     return {
       ...world,
       name: title,

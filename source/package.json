@@ -1,7 +1,7 @@
 {
-  "name": "neutron-showcase-root-pulsar",
+  "name": "site-showcase",
   "version": "1.0.0",
-  "description": "PULSAR — the Neutron showcase root. Seven worlds in orbit around one dense system.",
+  "description": "Site Showcase — seven web experiences in one collection.",
   "type": "module",
   "scripts": {
     "generate:roster": "node scripts/generate-roster.mjs",

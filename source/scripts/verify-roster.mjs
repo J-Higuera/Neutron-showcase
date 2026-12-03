@@ -37,7 +37,7 @@ sourceArtifacts.forEach((sourceEntry, index) => {
       );
     }
   }
-  if (!generatedEntry.href.startsWith(`${publicBaseUrl}/`) || !generatedEntry.href.endsWith('/')) {
+  if (new URL(generatedEntry.href, `${publicBaseUrl}/`).href !== `${publicBaseUrl}/${sourceEntry.folder}/` || !generatedEntry.href.endsWith('/')) {
     throw new Error(`Entry ${generatedEntry.slug} href is not an absolute public URL: ${generatedEntry.href}`);
   }
 });

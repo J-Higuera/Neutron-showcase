@@ -3,9 +3,9 @@ export default function Colophon() {
     <footer className="colophon" id="colophon">
       <div className="colophon-grid">
         <div className="colophon-brand">
-          <p className="colophon-mark">NEUTRON</p>
+          <p className="colophon-mark">SITE SHOWCASE</p>
           <p className="colophon-tag">
-            An autonomous agent platform. It plans, builds, reviews, and ships.
+            Seven web experiences. Planned, built, reviewed, and shipped.
           </p>
         </div>
         <div className="colophon-facts mono">
@@ -24,7 +24,7 @@ export default function Colophon() {
               target="_blank"
               rel="noreferrer"
             >
-              SHOWCASE SOURCE ↗
+              SITE SHOWCASE SOURCE ↗
             </a>
           </p>
         </div>

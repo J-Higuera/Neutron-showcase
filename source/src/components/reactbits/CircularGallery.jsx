@@ -1,5 +1,5 @@
 import { Camera, Mesh, Plane, Program, Renderer, Texture, Transform } from 'ogl';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import './CircularGallery.css';
 
@@ -348,7 +348,7 @@ class Media {
     this.speed = scroll.current - scroll.last;
     // NEUTRON patch: upstream ticks 0.04 — the card ripple oscillated too
     // fast (owner calls, 2026-08-08 ×3: 0.02, 0.012, settled at 0.008).
-    this.program.uniforms.uTime.value += 0.008;
+    if (!scroll.frozen) this.program.uniforms.uTime.value += 0.008;
     this.program.uniforms.uSpeed.value = this.speed;
 
     const planeOffset = this.plane.scale.x / 2;
@@ -399,6 +399,7 @@ class App {
     document.documentElement.classList.remove('no-js');
     this.container = container;
     this.scrollSpeed = scrollSpeed;
+    this.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     this.scroll = { ease: scrollEase, current: 0, target: 0, last: 0 };
     this.onCheckDebounce = debounce(this.onCheck, 200);
     this.createRenderer();
@@ -485,6 +486,7 @@ class App {
   }
   onTouchMove(e) {
     if (!this.isDown) return;
+    this.manualMove = true;
     const x = e.touches ? e.touches[0].clientX : e.clientX;
     const distance = (this.start - x) * (this.scrollSpeed * 0.025);
     this.scroll.target = this.scroll.position + distance;
@@ -492,7 +494,7 @@ class App {
   onTouchUp(e) {
     const wasDown = this.isDown;
     this.isDown = false;
-    this.onCheck();
+    if (wasDown) this.onCheck();
     // NEUTRON patch: a press that barely moved and released quickly is a
     // click — map it to the nearest plane and open that item's link.
     if (!wasDown || !e || !this.medias || !this.galleryItems) return;
@@ -513,7 +515,14 @@ class App {
         nearest = media;
       }
     });
-    if (!nearest || nearestDist > nearest.plane.scale.x * 0.6) return;
+    if (!nearest) return;
+    const worldY = (0.5 - (upY - rect.top) / this.screen.height) * this.viewport.height;
+    const dx = worldX - nearest.plane.position.x;
+    const dy = worldY - nearest.plane.position.y;
+    const angle = nearest.plane.rotation.z;
+    const localX = dx * Math.cos(angle) + dy * Math.sin(angle);
+    const localY = -dx * Math.sin(angle) + dy * Math.cos(angle);
+    if (Math.abs(localX) > nearest.plane.scale.x / 2 || Math.abs(localY) > nearest.plane.scale.y / 2) return;
     const item = this.galleryItems[nearest.index % this.galleryItems.length];
     if (item && item.link) {
       window.open(item.link, '_blank', 'noopener,noreferrer');
@@ -525,19 +534,25 @@ class App {
     this.onCheckDebounce();
   }
   onKeyDown(e) {
+    if (['ArrowRight', 'ArrowLeft', 'Home'].includes(e.key)) this.manualMove = true;
     switch (e.key) {
       case 'ArrowRight':
         e.preventDefault();
-        this.scroll.target += this.scrollSpeed * 5;
-        this.onCheckDebounce();
+        this.scroll.target += this.medias[0].width;
+        this.onCheck();
         break;
 
       case 'ArrowLeft':
         e.preventDefault();
-        this.scroll.target -= this.scrollSpeed * 5;
-        this.onCheckDebounce();
+        this.scroll.target -= this.medias[0].width;
+        this.onCheck();
         break;
 
+      case 'Enter': {
+        const media = this.medias.reduce((a,b) => Math.abs(a.plane.position.x) < Math.abs(b.plane.position.x) ? a : b);
+        window.open(this.galleryItems[media.index % this.galleryItems.length].link, '_blank', 'noopener,noreferrer');
+        break;
+      }
       case 'Home':
         e.preventDefault();
         this.scroll.target = 0;
@@ -551,6 +566,7 @@ class App {
 
   onCheck() {
     if (!this.medias || !this.medias[0]) return;
+    this.manualMove = true;
     const width = this.medias[0].width;
     const itemIndex = Math.round(Math.abs(this.scroll.target) / width);
     const item = width * itemIndex;
@@ -573,18 +589,30 @@ class App {
       this.medias.forEach(media => media.onResize({ screen: this.screen, viewport: this.viewport }));
     }
   }
-  update() {
+  update(now = performance.now()) {
+    const dt = Math.min((now - (this.lastFrame ?? now)) / 1000, 0.05);
+    this.lastFrame = now;
+    const reduced = this.motionQuery.matches;
+    const paused = this.container.dataset.paused === 'true' || this.container.matches(':hover') || this.container.parentElement.matches(':focus-within') || this.isDown || reduced || document.hidden;
+    this.scroll.frozen = paused;
+    if (!paused && this.isVisible !== false) this.scroll.target += dt * 0.65;
+    this.container.dataset.position = this.scroll.current.toFixed(5);
+    this.container.dataset.motion = reduced ? 'reduced' : paused ? 'paused' : 'playing';
     // NEUTRON patch: skip the whole frame while off-screen (isVisible is
     // maintained by the observer added in addEventListeners).
     if (this.isVisible === false) {
       this.raf = window.requestAnimationFrame(this.boundUpdate);
       return;
     }
-    this.scroll.current = lerp(this.scroll.current, this.scroll.target, this.scroll.ease);
+    if (!paused || this.isDown || this.manualMove) this.scroll.current = reduced ? this.scroll.target : lerp(this.scroll.current, this.scroll.target, this.scroll.ease);
+    if (Math.abs(this.scroll.current - this.scroll.target) < 0.001) this.manualMove = false;
     const direction = this.scroll.current > this.scroll.last ? 'right' : 'left';
     if (this.medias) {
       this.medias.forEach(media => media.update(this.scroll, direction));
     }
+    const centered = this.medias.reduce((a,b) => Math.abs(a.plane.position.x) < Math.abs(b.plane.position.x) ? a : b);
+    this.container.dataset.centered = centered.text;
+    this.container.dataset.maxTilt = Math.max(...this.medias.map(m => Math.abs(m.plane.rotation.z))).toFixed(3);
     this.renderer.render({ scene: this.scene, camera: this.camera });
     this.scroll.last = this.scroll.current;
     this.raf = window.requestAnimationFrame(this.boundUpdate);
@@ -613,6 +641,10 @@ class App {
     window.addEventListener('touchend', this.boundOnTouchUp);
 
     this.container?.addEventListener('keydown', this.boundOnKeyDown);
+    this.boundStep = e => { this.manualMove = true; this.scroll.target += e.detail * this.medias[0].width; this.onCheck(); };
+    this.container.addEventListener('gallery-step', this.boundStep);
+    this.boundPause = () => { this.scroll.target = this.scroll.current; this.manualMove = false; };
+    this.container.addEventListener('gallery-pause', this.boundPause);
 
     // NEUTRON patch: render only while the ring is near the viewport —
     // upstream renders every frame for the life of the page.
@@ -644,6 +676,8 @@ class App {
 
     if (this.container) {
       this.container.removeEventListener('keydown', this.boundOnKeyDown);
+      this.container.removeEventListener('gallery-step', this.boundStep);
+      this.container.removeEventListener('gallery-pause', this.boundPause);
     }
   }
 }
@@ -659,6 +693,14 @@ export default function CircularGallery({
   scrollEase = 0.05
 }) {
   const containerRef = useRef(null);
+  const [paused, setPaused] = useState(false);
+  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReduced(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
   useEffect(() => {
     if (!containerRef.current) return;
     let app;
@@ -682,12 +724,21 @@ export default function CircularGallery({
     };
   }, [items, bend, textColor, borderRadius, font, fontUrl, scrollSpeed, scrollEase]);
   return (
+    <>
     <div
+      data-paused={paused}
+      onTouchStart={() => setPaused(true)}
       className="circular-gallery"
       ref={containerRef}
       tabIndex={0}
       role="region"
-      aria-label="Circular image gallery. Use left and right arrow keys to navigate."
+      aria-label="Collection gallery. Arrow keys browse; Enter opens the centered world. Motion pauses while focused."
     />
+    <div className="ring-controls mono" aria-label="Collection controls">
+      <button onClick={() => containerRef.current?.dispatchEvent(new CustomEvent('gallery-step', {detail:-1}))} aria-label="Previous world">←</button>
+      <button disabled={reduced} aria-pressed={paused || reduced} onClick={() => { if (!paused) containerRef.current?.dispatchEvent(new Event('gallery-pause')); setPaused(p => !p); }}>{reduced ? 'REDUCED MOTION' : paused ? 'RESUME ROTATION' : 'PAUSE ROTATION'}</button>
+      <button onClick={() => containerRef.current?.dispatchEvent(new CustomEvent('gallery-step', {detail:1}))} aria-label="Next world">→</button>
+    </div>
+    </>
   );
 }

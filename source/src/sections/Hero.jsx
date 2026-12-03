@@ -29,30 +29,34 @@ export default function Hero() {
       <PulsarHero />
 
       <div className="hero-frame mono">
-        <span>NEUTRON · SHOWCASE ROOT</span>
+        <span>SITE SHOWCASE · WEB COLLECTION</span>
         <span>PSR J2035+22</span>
       </div>
 
       <div className="hero-center">
         <p className="hero-kicker mono">
           <DecryptedText
-            text="AN AUTONOMOUS SYSTEM AND ITS WORLDS"
+            text="SEVEN DISTINCT WEB EXPERIENCES"
             animateOn="view"
             sequential
             speed={28}
-            characters="NEUTRON0123456789·"
+            characters="SITESHOWCASE0123456789·"
           />
         </p>
-        <h1 className={`hero-title${play ? ' play' : ''}`} aria-label="NEUTRON">
-          {'NEUTRON'.split('').map((ch, i) => (
-            <span key={i} style={{ animationDelay: `${0.35 + i * 0.07}s` }}>
+        <h1 className={`hero-title${play ? ' play' : ''}`} aria-label="Site Showcase">
+          {['SITE', 'SHOWCASE'].map((word, w) => (
+            <div className="hero-title-line" key={word}>
+            {word.split('').map((ch, i) => (
+            <span key={i} style={{ animationDelay: `${0.35 + (w * 4 + i) * 0.05}s` }}>
               {ch}
             </span>
+            ))}
+            </div>
           ))}
         </h1>
         <p className="hero-sub">
-          One system. Seven worlds in orbit — each one planned, designed,
-          built, reviewed, and shipped by AI agents.
+          One collection. Seven worlds in orbit — distinct identities,
+          considered interactions, and complete web experiences.
         </p>
         <div className="hero-actions">
           <Magnet padding={60} magnetStrength={9}>

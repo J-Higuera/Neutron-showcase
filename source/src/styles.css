@@ -129,12 +129,14 @@ body.reveal-armed [data-reveal].revealed {
 .hero-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.6rem, 10vw, 8.2rem);
+  font-size: clamp(1.3rem, 5.8vw, 5.4rem);
   line-height: 1;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.035em;
   white-space: nowrap;
   margin: 1.2rem 0 1.6rem;
 }
+
+.hero-title-line + .hero-title-line { margin-top: 0.08em; }
 
 /* gradient is clipped per-span: background-clip on the parent h1 does not
    paint into children that animate in their own compositing layers */
@@ -277,7 +279,6 @@ body.reveal-armed [data-reveal].revealed {
   gap: 1.5rem;
   align-items: flex-start;
   position: relative;
-  margin-bottom: 5rem;
 }
 
 .agent-card {
@@ -325,72 +326,20 @@ body.reveal-armed [data-reveal].revealed {
   font-size: 0.92rem;
 }
 
-.stat-band {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 2rem 0;
-  flex-wrap: wrap;
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-  min-width: 130px;
-  flex: 1;
-}
-
-.stat-value {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
-  color: var(--star);
-  line-height: 1;
-}
-
-.stat-label {
-  color: var(--faint);
-}
-
 /* ————————————————————————————————— worlds ————————————————————————————————— */
 .worlds-lead {
   max-width: 36rem;
   color: var(--dim);
-  margin-bottom: 3.5rem;
-}
-
-.ring {
-  /* full-bleed: the arch spans the whole viewport regardless of the
-     centered content column */
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  height: clamp(360px, 58vh, 560px);
-  position: relative;
-}
-
-.ring-hint {
-  text-align: center;
-  color: var(--faint);
-  margin-top: 0.6rem;
+  margin-bottom: 1rem;
 }
 
 /* orbital spine + alternating rows */
 .orbit-list {
   position: relative;
-  margin-top: 5rem;
   padding-left: 0;
 }
 
-.orbit {
-  position: relative;
-  padding: 2.5rem 0 1rem;
-}
-
-.orbit::before {
+.orbit-list::before {
   content: '';
   position: absolute;
   left: 50%;
@@ -402,29 +351,6 @@ body.reveal-armed [data-reveal].revealed {
     var(--line) 0 6px,
     transparent 6px 14px
   );
-}
-
-.orbit-head {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: center;
-  gap: 2.5rem;
-  padding: 0.8rem 0 2.5rem;
-  background: transparent;
-}
-
-.orbit-head .orbit-no {
-  color: var(--accent);
-}
-
-.orbit-head .orbit-cat {
-  color: var(--ink);
-  letter-spacing: 0.2em;
-}
-
-.orbit-head .orbit-count {
-  color: var(--faint);
 }
 
 .world-row {
@@ -568,7 +494,7 @@ body.reveal-armed [data-reveal].revealed {
 .colophon-mark {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.6rem;
+  font-size: clamp(0.9rem, 3.7vw, 1.6rem);
   letter-spacing: 0.12em;
   background: linear-gradient(180deg, #fff, var(--violet));
   -webkit-background-clip: text;
@@ -626,16 +552,9 @@ body.reveal-armed [data-reveal].revealed {
     margin-left: 4rem;
   }
 
-  .orbit::before,
+  .orbit-list::before,
   .world-row::before {
     left: 8px;
-  }
-
-  .orbit-head {
-    justify-content: flex-start;
-    gap: 1.2rem;
-    padding-left: 2rem;
-    flex-wrap: wrap;
   }
 
   .world-row,
@@ -673,23 +592,6 @@ body.reveal-armed [data-reveal].revealed {
 }
 
 @media (max-width: 640px) {
-  /* the WebGL carousel is desktop-only — the orbit list below carries the
-     full navigation on phones (JS also skips mounting it at this width) */
-  .ring {
-    display: none;
-  }
-
-  /* the stat counter band is desktop-only (owner call, 2026-08-22) */
-  .stat-band {
-    display: none;
-  }
-
-  /* the chain's 5rem bottom margin existed to separate it from the stat
-     band — with the band hidden here it fed pure empty space */
-  .agent-chain {
-    margin-bottom: 0;
-  }
-
   .agent-card:nth-child(2),
   .agent-card:nth-child(3) {
     margin-left: 0;
@@ -721,3 +623,5 @@ body.reveal-armed [data-reveal].revealed {
     animation: none;
   }
 }
+
+@media(max-width:900px) { .agent-card:nth-child(2), .agent-card:nth-child(3) { margin-left:0; } }
