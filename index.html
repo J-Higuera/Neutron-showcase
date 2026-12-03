@@ -48,7 +48,7 @@
       @media (prefers-reduced-motion: reduce) { #portfolio-arrival { display: none; } }
     </style>
 
-    <script type="module" crossorigin src="./assets/site-showcase-BVYukMIJ.js"></script>
+    <script type="module" crossorigin src="./assets/site-showcase-BBHHPTr-.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/site-showcase-Bq-L9NJt.css">
   </head>
   <body>
@@ -64,28 +64,45 @@
         root.inert = true;
         const listeners = new AbortController();
         const options = { signal: listeners.signal };
+        // The visible hold belongs to this document. Start after the ring's first
+        // paint opportunity, in parallel with React mounting and painting the hero.
+        let painted = false, minimumMet = false, frame, minimumTimer;
+        frame = requestAnimationFrame(() => {
+          frame = requestAnimationFrame(() => {
+            minimumTimer = setTimeout(() => { minimumMet = true; reveal(); }, 250);
+          });
+        });
         function clearArrival() {
+          cancelAnimationFrame(frame);
+          clearTimeout(minimumTimer);
           clearTimeout(watchdog);
           listeners.abort();
           overlay.remove();
           root.inert = false;
         }
-        // Recovery only; normal dismissal comes from the mounted hero, never a timer.
+        // Fail open if the entry module never mounts; do not treat unrelated errors as readiness.
         let watchdog = setTimeout(clearArrival, 8000);
         window.addEventListener('pagehide', clearArrival, options);
+        const entryModule = document.querySelector('head > script[type=module][src]');
         window.addEventListener('error', event => {
-          if (event.target === window || event.target instanceof HTMLScriptElement ||
-              event.target instanceof HTMLLinkElement && event.target.rel === 'stylesheet') clearArrival();
+          if (event.target === entryModule) clearArrival();
         }, { ...options, capture: true });
         document.addEventListener('visibilitychange', () => {
           if (document.hidden) clearArrival();
         }, options);
         matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', clearArrival, options);
-        overlay.addEventListener('showcase-painted', () => {
-          overlay.addEventListener('transitionend', clearArrival, options);
+        function reveal() {
+          if (!painted || !minimumMet || listeners.signal.aborted) return;
+          overlay.addEventListener('transitionend', event => {
+            if (event.target === overlay && event.propertyName === 'opacity') clearArrival();
+          }, options);
           overlay.classList.add('leaving');
           clearTimeout(watchdog);
-          watchdog = setTimeout(clearArrival, 750);
+          watchdog = setTimeout(clearArrival, 1200);
+        }
+        overlay.addEventListener('showcase-painted', () => {
+          painted = true;
+          reveal();
         }, { ...options, once: true });
       }
     </script>

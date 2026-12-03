@@ -9,13 +9,20 @@ export default function Hero() {
   // during the initial mount storm, dropped frames make the letters appear to
   // freeze and then pop in at once.
   const [play, setPlay] = useState(false);
+  const arrival = document.documentElement.classList.contains('portfolio-entry');
   useEffect(() => {
     let raf2 = 0;
     const raf1 = requestAnimationFrame(() => {
       raf2 = requestAnimationFrame(() => {
         setPlay(true);
         // The gallery has committed and the pulsar (or CSS fallback) had a paint.
-        document.getElementById('portfolio-arrival')?.dispatchEvent(new Event('showcase-painted'));
+        const overlay = document.getElementById('portfolio-arrival');
+        if (overlay) {
+          // The first layout requested the hero fonts. Don't swap its lettering mid-fade.
+          document.fonts.ready.then(() => requestAnimationFrame(() => {
+            overlay.dispatchEvent(new Event('showcase-painted'));
+          }));
+        }
       });
     });
     return () => {
@@ -39,13 +46,13 @@ export default function Hero() {
 
       <div className="hero-center">
         <p className="hero-kicker mono">
-          <DecryptedText
+          {arrival ? 'SEVEN DISTINCT WEB EXPERIENCES' : <DecryptedText
             text="SEVEN DISTINCT WEB EXPERIENCES"
             animateOn="view"
             sequential
             speed={28}
             characters="SITESHOWCASE0123456789·"
-          />
+          />}
         </p>
         <h1 className={`hero-title${play ? ' play' : ''}`} aria-label="Site Showcase">
           {['SITE', 'SHOWCASE'].map((word, w) => (
