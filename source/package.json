@@ -1,7 +1,7 @@
 {
   "name": "site-showcase",
   "version": "1.0.0",
-  "description": "Site Showcase — seven web experiences in one collection.",
+  "description": "Site Showcase — eight web experiences in one collection.",
   "type": "module",
   "scripts": {
     "generate:roster": "node scripts/generate-roster.mjs",

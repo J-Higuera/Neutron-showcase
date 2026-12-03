@@ -86,10 +86,10 @@ export default function Orbits() {
     <section className="worlds" id="worlds">
       <p className="section-eyebrow mono">— THE COLLECTION</p>
       <h2 className="section-title" data-reveal>
-        SEVEN WORLDS
+        EIGHT WORLDS
       </h2>
       <p className="worlds-lead">
-        Explore seven independent websites. Choose a project below to visit it.
+        Explore eight independent websites. Choose a project below to visit it.
       </p>
 
       <div className="orbit-list">

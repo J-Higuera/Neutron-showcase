@@ -3,7 +3,7 @@
     "source": "deploy-clone",
     "publicBaseUrl": "https://j-higuera.github.io/Neutron-showcase",
     "generationCommand": "npm run generate:roster",
-    "generatedAt": "2026-12-03T08:11:39.190Z",
+    "generatedAt": "2026-12-03T11:24:22.540Z",
     "preservedFields": [
       "name",
       "title",
@@ -118,6 +118,20 @@
       "shape": "fold",
       "state": "Public deploy",
       "proofNote": "Title and URL verified from the deployed showcase clone."
+    },
+    {
+      "name": "Movie Library",
+      "title": "Movie Library",
+      "slug": "movie-library",
+      "folder": "movie-library",
+      "href": "https://juanh-portfolio.netlify.app/movie_assistant/movie_assistant",
+      "category": "Workbench",
+      "premise": "Keep favorite films organized by category in a personal movie library.",
+      "mood": "A dark auditorium, a familiar EXIT sign, and rows of film posters.",
+      "motif": "cinema",
+      "shape": "screen",
+      "state": "Web app",
+      "proofNote": "Linked to the original portfolio host to preserve saved-collection access."
     }
   ]
 }

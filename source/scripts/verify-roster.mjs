@@ -18,8 +18,8 @@ if (!Array.isArray(generatedEntries)) {
 assertRequiredFields(sourceArtifacts, 'deployArtifacts');
 assertRequiredFields(generatedEntries, 'generatedEntries');
 
-if (generatedEntries.length !== 7) {
-  throw new Error(`Expected exactly 7 public deploy entries, found ${generatedEntries.length}.`);
+if (generatedEntries.length !== 8) {
+  throw new Error(`Expected exactly 8 public deploy entries, found ${generatedEntries.length}.`);
 }
 
 if (generatedEntries.length !== sourceArtifacts.length) {
@@ -36,6 +36,10 @@ sourceArtifacts.forEach((sourceEntry, index) => {
         `${field} drift at index ${index}: expected "${sourceEntry[field]}", got "${generatedEntry[field]}".`,
       );
     }
+  }
+  if (sourceEntry.externalHref) {
+    if (generatedEntry.href !== sourceEntry.externalHref) throw new Error(`Wrong external entry: ${sourceEntry.slug}`);
+    return;
   }
   if (new URL(generatedEntry.href, `${publicBaseUrl}/`).href !== `${publicBaseUrl}/${sourceEntry.folder}/` || !generatedEntry.href.endsWith('/')) {
     throw new Error(`Entry ${generatedEntry.slug} href is not an absolute public URL: ${generatedEntry.href}`);

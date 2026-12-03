@@ -69,7 +69,7 @@ let ok = 0;
 import { createHash } from 'node:crypto';
 const manifest = {};
 for (const world of worlds) {
-  const url = `http://127.0.0.1:${PORT}/${world.folder}/`;
+  const url = world.externalHref || `http://127.0.0.1:${PORT}/${world.folder}/`;
   try {
     await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 }).catch(() =>
       page.goto(url, { waitUntil: 'load', timeout: 30000 }));

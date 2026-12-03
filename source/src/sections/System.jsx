@@ -27,7 +27,7 @@ export default function System() {
         ONE DENSE CORE
       </h2>
       <p className="system-lead">
-        Site Showcase brings together seven web experiences. Every world
+        Site Showcase brings together eight web experiences. Every world
         offers a different point of view — united here by attention to
         direction, craft, and refinement.
       </p>

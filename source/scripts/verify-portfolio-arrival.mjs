@@ -39,7 +39,7 @@ try {
     await page.locator('.world-row a').first().waitFor({state:'attached'});
     await page.locator('#portfolio-arrival').waitFor({state:'detached'});
     const mid = await page.evaluate(() => samples.filter(s => s.opacity > 0 && s.opacity < 1));
-    assert(mid.length && mid.every(s => s.cards === 7 && s.title === 1 && s.duration === '0.5s' && s.curve === 'ease-in-out'));
+    assert(mid.length && mid.every(s => s.cards === 8 && s.title === 1 && s.duration === '0.5s' && s.curve === 'ease-in-out'));
     await page.getByRole('button', {name:'DESCEND INTO ORBIT'}).click();
     await page.waitForFunction(() => Math.abs(document.querySelector('#worlds').getBoundingClientRect().top) < 5);
     console.log(width, 'mid-fade opacity samples:', mid.map(s => s.opacity));
@@ -62,7 +62,7 @@ try {
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.goto(marked); assert.equal(page.url(), marked.split('#')[0]);
     await page.locator('.world-row a').first().waitFor({state:'attached'});
-    assert.equal(await page.locator('.world-row a').count(), 7);
+    assert.equal(await page.locator('.world-row a').count(), 8);
     assert.equal(await page.evaluate(() => samples.length), 0);
     assert.deepEqual(errors, []); await page.close();
   }

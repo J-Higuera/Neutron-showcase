@@ -46,8 +46,8 @@ export default function Hero() {
 
       <div className="hero-center">
         <p className="hero-kicker mono">
-          {arrival ? 'SEVEN DISTINCT WEB EXPERIENCES' : <DecryptedText
-            text="SEVEN DISTINCT WEB EXPERIENCES"
+          {arrival ? 'EIGHT DISTINCT WEB EXPERIENCES' : <DecryptedText
+            text="EIGHT DISTINCT WEB EXPERIENCES"
             animateOn="view"
             sequential
             speed={28}
@@ -66,7 +66,7 @@ export default function Hero() {
           ))}
         </h1>
         <p className="hero-sub">
-          One collection. Seven worlds in orbit — distinct identities,
+          One collection. Eight worlds in orbit — distinct identities,
           considered interactions, and complete web experiences.
         </p>
         <div className="hero-actions">
@@ -90,7 +90,7 @@ export default function Hero() {
           SCROLL
           <i />
         </span>
-        <span>7 BODIES · 4 ORBITS</span>
+        <span>8 BODIES · 4 ORBITS</span>
       </div>
     </header>
   );

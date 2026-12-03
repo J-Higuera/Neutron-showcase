@@ -5,12 +5,12 @@ export default function Colophon() {
         <div className="colophon-brand">
           <p className="colophon-mark">SITE SHOWCASE</p>
           <p className="colophon-tag">
-            Seven web experiences. Planned, built, reviewed, and shipped.
+            Eight web experiences. Planned, built, reviewed, and shipped.
           </p>
         </div>
         <div className="colophon-facts mono">
           <p>THIS PAGE — HAND-WRITTEN WEBGL PULSAR + REACT BITS COMPONENTS</p>
-          <p>THE WORLDS — 7 COMPLETE STATIC DEPLOYS, LINKED LIVE ABOVE</p>
+          <p>THE WORLDS — 8 WEB EXPERIENCES, LINKED LIVE ABOVE</p>
           <p>
             BUILT WITH{' '}
             <a href="https://reactbits.dev" target="_blank" rel="noreferrer">

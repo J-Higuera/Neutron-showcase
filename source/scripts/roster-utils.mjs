@@ -92,6 +92,13 @@ export const publicWorlds = [
     state: 'Public deploy',
     proofNote: 'Title and URL verified from the deployed showcase clone.',
   },
+  {
+    folder: 'movie-library', title: 'Movie Library', externalHref: 'https://juanh-portfolio.netlify.app/movie_assistant/movie_assistant',
+    category: 'Workbench', premise: 'Keep favorite films organized by category in a personal movie library.',
+    mood: 'A dark auditorium, a familiar EXIT sign, and rows of film posters.',
+    motif: 'cinema', shape: 'screen', state: 'Web app',
+    proofNote: 'Linked to the original portfolio host to preserve saved-collection access.',
+  },
 ];
 
 export function readPageTitle(folder) {
@@ -106,6 +113,7 @@ export function readPageTitle(folder) {
 
 export function readDeployArtifacts() {
   const discovered = publicWorlds.map((world) => {
+    if (world.externalHref) return { ...world, name: world.title, slug: world.folder, href: world.externalHref };
     const folderPath = path.join(deployRoot, world.folder);
     const indexFile = path.join(folderPath, 'index.html');
     if (!fs.existsSync(indexFile)) {
