@@ -12,7 +12,11 @@ export default function Hero() {
   useEffect(() => {
     let raf2 = 0;
     const raf1 = requestAnimationFrame(() => {
-      raf2 = requestAnimationFrame(() => setPlay(true));
+      raf2 = requestAnimationFrame(() => {
+        setPlay(true);
+        // The gallery has committed and the pulsar (or CSS fallback) had a paint.
+        document.getElementById('portfolio-arrival')?.dispatchEvent(new Event('showcase-painted'));
+      });
     });
     return () => {
       cancelAnimationFrame(raf1);
