@@ -109,7 +109,7 @@ html.no-webgl .hero {
     radial-gradient(20rem 20rem at 30% 75%, oklch(66% 0.16 158 / 0.08), transparent 70%),
     var(--bg);
 }
-html.no-webgl .walk__steps {
+html.no-webgl .walk {
   background:
     radial-gradient(42rem 30rem at 78% 18%, var(--signal-soft), transparent 70%),
     radial-gradient(36rem 26rem at 22% 72%, oklch(66% 0.16 158 / 0.07), transparent 70%),
@@ -188,6 +188,10 @@ html.no-webgl .walk__steps {
   font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.16rem);
 }
 
+/* Before the first paint, reserve the real layout at its original GSAP start state. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-pending .hero__inner > *, .hero-pending .hero__stats .stat { visibility: hidden; }
+}
 /* ---------- hero ---------- */
 .hero {
   position: relative; z-index: 2;
@@ -283,10 +287,13 @@ html.no-webgl .walk__steps {
 /* ---------- 02 · walkthrough ---------- */
 .walk { position: relative; z-index: 2; }
 .walk__head {
+  /* Feather the busy nodes under the copy, not the section edges. */
+  background-image: radial-gradient(ellipse at 35% 55%, rgb(8 15 12 / 52%), rgb(8 15 12 / 24%) 47%, transparent 76%);
   padding: var(--space-section) var(--gutter) clamp(4rem, 8vw, 7rem);
 }
 .walk__head > * { max-width: 82rem; margin-inline: auto; }
 .walk__head .section-lede { margin-inline: auto 0; }
+.walk__head .section-title, .walk__head .section-lede, .walk__head .eyebrow { text-shadow: 0 1px 5px var(--bg), 0 0 16px var(--bg); }
 .walk__head .eyebrow { margin-bottom: 1.4rem; }
 .walk__steps { position: relative; }
 .step {
