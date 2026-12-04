@@ -4,16 +4,6 @@ import TiltedCard from '../components/reactbits/TiltedCard.jsx';
 import StarBorder from '../components/reactbits/StarBorder.jsx';
 import Magnet from '../components/reactbits/Magnet.jsx';
 
-const ORBIT_ORDER = [
-  'Systems & tools',
-  'Art & culture',
-  'Gallery',
-  'Game worlds',
-  'Food & craft',
-  'Commerce',
-  'Workbench',
-];
-
 // Roster names carry the deployed page title, which uses either "Name | Descriptor"
 // or "Name — Descriptor". The card shows the NAME; the descriptor moves to the
 // subname line. Titles are raw HTML text, so decode &amp; before displaying it in React.
@@ -76,11 +66,6 @@ function WorldRow({ entry, index, flip }) {
   );
 }
 
-const worlds = ORBIT_ORDER.flatMap(category =>
-  roster.entries.filter(entry => entry.category === category)
-    .map((entry, i) => ({ entry, flip: i % 2 === 1 }))
-);
-
 export default function Orbits() {
   return (
     <section className="worlds" id="worlds">
@@ -93,8 +78,8 @@ export default function Orbits() {
       </p>
 
       <div className="orbit-list">
-        {worlds.map(({ entry, flip }, i) => (
-          <WorldRow key={entry.slug} entry={entry} index={i + 1} flip={flip} />
+        {roster.entries.map((entry, i) => (
+          <WorldRow key={entry.slug} entry={entry} index={i + 1} flip={i % 2 === 1} />
         ))}
       </div>
     </section>

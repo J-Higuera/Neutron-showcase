@@ -3,7 +3,7 @@
     "source": "deploy-clone",
     "publicBaseUrl": "https://j-higuera.github.io/Neutron-showcase",
     "generationCommand": "npm run generate:roster",
-    "generatedAt": "2026-12-03T11:24:22.540Z",
+    "generatedAt": "2026-12-04T03:48:49.796Z",
     "preservedFields": [
       "name",
       "title",
@@ -22,16 +22,16 @@
   },
   "entries": [
     {
-      "name": "Miga | Tiny Neighborhood Sourdough Bakery",
-      "title": "Miga | Tiny Neighborhood Sourdough Bakery",
-      "slug": "miga-sourdough-bakery",
-      "folder": "miga-sourdough-bakery",
-      "href": "https://j-higuera.github.io/Neutron-showcase/miga-sourdough-bakery/",
-      "category": "Food & craft",
-      "premise": "A tiny neighborhood sourdough bakery with daily rhythm and tactile warmth.",
-      "mood": "Slow clocks, crust, flour, and morning-light ordering cues.",
-      "motif": "crumb",
-      "shape": "arch",
+      "name": "Matrix — The Operating Topology",
+      "title": "Matrix — The Operating Topology",
+      "slug": "matrix-infrastructure",
+      "folder": "matrix-infrastructure",
+      "href": "https://j-higuera.github.io/Neutron-showcase/matrix-infrastructure/",
+      "category": "Workbench",
+      "premise": "Adaptive infrastructure intelligence organized into a visual field.",
+      "mood": "Enterprise routes and woven operating panels, soft rather than coded.",
+      "motif": "woven",
+      "shape": "fold",
       "state": "Public deploy",
       "proofNote": "Title and URL verified from the deployed showcase clone."
     },
@@ -48,6 +48,34 @@
       "shape": "aperture",
       "state": "Public deploy",
       "proofNote": "Title and URL verified from the deployed showcase clone."
+    },
+    {
+      "name": "Miga | Tiny Neighborhood Sourdough Bakery",
+      "title": "Miga | Tiny Neighborhood Sourdough Bakery",
+      "slug": "miga-sourdough-bakery",
+      "folder": "miga-sourdough-bakery",
+      "href": "https://j-higuera.github.io/Neutron-showcase/miga-sourdough-bakery/",
+      "category": "Food & craft",
+      "premise": "A tiny neighborhood sourdough bakery with daily rhythm and tactile warmth.",
+      "mood": "Slow clocks, crust, flour, and morning-light ordering cues.",
+      "motif": "crumb",
+      "shape": "arch",
+      "state": "Public deploy",
+      "proofNote": "Title and URL verified from the deployed showcase clone."
+    },
+    {
+      "name": "3D Model Viewer — The Material Workbench",
+      "title": "3D Model Viewer — The Material Workbench",
+      "slug": "3d-model-viewer",
+      "folder": "3d-model-viewer",
+      "href": "./3d-model-viewer/",
+      "category": "Gallery",
+      "premise": "Inspect seven 3D objects or open your own model on a material workbench.",
+      "mood": "Choose an object, turn it in the light, and compare its surfaces.",
+      "motif": "material",
+      "shape": "workbench",
+      "state": "Interactive viewer",
+      "proofNote": "The viewer is bundled with this Site Showcase revision."
     },
     {
       "name": "Chewa Electronics | Proof Beside the Price",
@@ -78,18 +106,18 @@
       "proofNote": "Title and URL verified from the deployed showcase clone."
     },
     {
-      "name": "3D Model Viewer — The Material Workbench",
-      "title": "3D Model Viewer — The Material Workbench",
-      "slug": "3d-model-viewer",
-      "folder": "3d-model-viewer",
-      "href": "./3d-model-viewer/",
-      "category": "Gallery",
-      "premise": "Inspect seven 3D objects or open your own model on a material workbench.",
-      "mood": "Choose an object, turn it in the light, and compare its surfaces.",
-      "motif": "material",
-      "shape": "workbench",
-      "state": "Interactive viewer",
-      "proofNote": "The viewer is bundled with this Site Showcase revision."
+      "name": "Movie Library",
+      "title": "Movie Library",
+      "slug": "movie-library",
+      "folder": "movie-library",
+      "href": "https://juanh-portfolio.netlify.app/movie_assistant/movie_assistant",
+      "category": "Workbench",
+      "premise": "Keep favorite films organized by category in a personal movie library.",
+      "mood": "A dark auditorium, a familiar EXIT sign, and rows of film posters.",
+      "motif": "cinema",
+      "shape": "screen",
+      "state": "Web app",
+      "proofNote": "Linked to the original portfolio host to preserve saved-collection access."
     },
     {
       "name": "Kiln &amp; Clay | Portland Ceramics Studio",
@@ -104,34 +132,6 @@
       "shape": "shelf",
       "state": "Public deploy",
       "proofNote": "Title and URL verified from the deployed showcase clone."
-    },
-    {
-      "name": "Matrix — The Operating Topology",
-      "title": "Matrix — The Operating Topology",
-      "slug": "matrix-infrastructure",
-      "folder": "matrix-infrastructure",
-      "href": "https://j-higuera.github.io/Neutron-showcase/matrix-infrastructure/",
-      "category": "Workbench",
-      "premise": "Adaptive infrastructure intelligence organized into a visual field.",
-      "mood": "Enterprise routes and woven operating panels, soft rather than coded.",
-      "motif": "woven",
-      "shape": "fold",
-      "state": "Public deploy",
-      "proofNote": "Title and URL verified from the deployed showcase clone."
-    },
-    {
-      "name": "Movie Library",
-      "title": "Movie Library",
-      "slug": "movie-library",
-      "folder": "movie-library",
-      "href": "https://juanh-portfolio.netlify.app/movie_assistant/movie_assistant",
-      "category": "Workbench",
-      "premise": "Keep favorite films organized by category in a personal movie library.",
-      "mood": "A dark auditorium, a familiar EXIT sign, and rows of film posters.",
-      "motif": "cinema",
-      "shape": "screen",
-      "state": "Web app",
-      "proofNote": "Linked to the original portfolio host to preserve saved-collection access."
     }
   ]
 }
