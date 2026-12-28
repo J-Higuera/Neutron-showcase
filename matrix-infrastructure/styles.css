@@ -284,49 +284,6 @@ html.no-webgl .walk {
   text-transform: uppercase; color: var(--muted);
 }
 
-/* ---------- 02 · walkthrough ---------- */
-.walk { position: relative; z-index: 2; }
-.walk__head {
-  /* Feather the busy nodes under the copy, not the section edges. */
-  background-image: radial-gradient(ellipse at 35% 55%, rgb(8 15 12 / 52%), rgb(8 15 12 / 24%) 47%, transparent 76%);
-  padding: var(--space-section) var(--gutter) clamp(4rem, 8vw, 7rem);
-}
-.walk__head > * { max-width: 82rem; margin-inline: auto; }
-.walk__head .section-lede { margin-inline: auto 0; }
-.walk__head .section-title, .walk__head .section-lede, .walk__head .eyebrow { text-shadow: 0 1px 5px var(--bg), 0 0 16px var(--bg); }
-.walk__head .eyebrow { margin-bottom: 1.4rem; }
-.walk__steps { position: relative; }
-.step {
-  min-height: 100svh;
-  display: flex; align-items: center;
-  padding: 4rem var(--gutter);
-}
-.step__panel {
-  max-width: 30rem;
-  background: oklch(17% 0.01 163 / 0.66);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: clamp(1.6rem, 3vw, 2.4rem);
-}
-.step__idx {
-  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.2em;
-  text-transform: uppercase; color: var(--signal); margin-bottom: 0.9rem;
-}
-.step__title {
-  font-family: var(--font-display); font-weight: 600;
-  font-size: clamp(1.5rem, 1.2rem + 1.6vw, 2.2rem);
-  line-height: 1.12; letter-spacing: -0.01em;
-}
-.step__body { margin-top: 0.9rem; color: var(--muted); text-wrap: pretty; }
-.step__note {
-  margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--line);
-  font-size: 0.88rem; color: var(--faint);
-}
-/* alternate panel side so the camera work stays visible */
-.step:nth-child(even) { justify-content: flex-end; }
-
 /* ---------- 03 · operating model ---------- */
 .model { padding: var(--space-section) var(--gutter); background: var(--bg-2); }
 .model__inner { max-width: 82rem; margin-inline: auto; }
@@ -525,9 +482,6 @@ html.no-webgl .walk {
   .hero__stats { grid-template-columns: 1fr; gap: 1.2rem; }
   .stat { display: flex; align-items: baseline; gap: 0.8rem; flex-direction: row-reverse; justify-content: start; }
   .stat dt { margin-bottom: 0; }
-  .step { align-items: flex-end; padding-bottom: 5.5rem; }
-  .step:nth-child(even) { justify-content: flex-start; }
-  .step__panel { max-width: 100%; }
   .proof__strip { grid-template-columns: 1fr; }
   .proof__strip img { aspect-ratio: 16 / 9; }
 }
@@ -548,12 +502,6 @@ html.no-webgl .walk {
 @media (max-width: 560px) {
   /* section air: 6rem top+bottom stacked into dead bands at 390px */
   :root { --space-section: 3.5rem; }
-
-  /* the walkthrough gave every step a full viewport so the camera had
-     room; on a phone that is one card and a screen of empty topology.
-     Keep a band of graph above each card instead of a whole screen. */
-  .walk__head { padding-bottom: 2rem; }
-  .step { min-height: 62svh; padding-bottom: 2rem; }
 
   /* the one projected cluster chip left at this width clips at the
      viewport edge; the step card already carries the discipline name */

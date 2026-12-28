@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Matrix — The Operating Topology</title>
-<meta name="description" content="Matrix renders strategy, data, security, automation and observability as one living graph — every dependency in your estate mapped, so change is bounded and nothing moves blind." />
+<title>Matrix — Interactive Architecture Concept</title>
+<meta name="description" content="An interactive architecture concept by Juan Higuera. Explore a synthetic service graph, trace dependencies, and prepare a local briefing draft. No live infrastructure is connected." />
 <meta name="theme-color" content="#0a0e0c" />
 <meta property="og:title" content="Matrix — The Operating Topology" />
-<meta property="og:description" content="See the whole system. One living graph of your enterprise — dependencies visible, changes bounded, risk mapped before anything moves." />
+<meta property="og:description" content="See the whole system. A portfolio concept with a working synthetic dependency explorer and honest local-only briefing tools." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0e0c'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%2345f0a1'/%3E%3Ccircle cx='16' cy='6.5' r='1.7' fill='%2345f0a1' opacity='.55'/%3E%3Ccircle cx='25.2' cy='21.5' r='1.7' fill='%2345f0a1' opacity='.55'/%3E%3Ccircle cx='6.8' cy='21.5' r='1.7' fill='%2345f0a1' opacity='.55'/%3E%3Cpath d='M16 12.8V8.2M18.8 17.6l3.8 2.4M13.2 17.6l-3.8 2.4' stroke='%2345f0a1' stroke-width='1.3' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E" />
 <script>
@@ -19,16 +19,18 @@ if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
   setTimeout(() => root.classList.remove('hero-pending'), 1800);
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/fonts/fonts.css" />
 <link rel="stylesheet" href="styles.css" />
-<script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
+<link rel="stylesheet" href="graph-story.css" />
+<link rel="stylesheet" href="lab.css" />
+<link rel="stylesheet" href="walk.css" />
+
 <style>.jh-credit{position:relative;z-index:1;display:flex;gap:.7em 1.5em;flex-wrap:wrap;justify-content:center;align-items:center;background:#202421;color:#f4f4ee;padding:18px 20px;font:normal 13px/1.6 system-ui,sans-serif;letter-spacing:.015em;text-align:center}.jh-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}.jh-credit a:focus-visible{outline:2px solid currentColor;outline-offset:4px}@media(max-width:700px){body:has(.mobile-sticky) .jh-credit{padding-bottom:100px}}</style></head>
 <body>
-<a class="skip-link" href="#estate">Skip to content</a>
+<a class="skip-link" href="#explorer">Skip to content</a>
 
 <!-- The living graph — fixed behind the hero and the platform walkthrough -->
+<div class="aura" aria-hidden="true"></div>
 <canvas id="graph" class="graph" aria-hidden="true"></canvas>
 <div class="graph-labels" aria-hidden="true"></div>
 
@@ -45,12 +47,12 @@ if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
       <span class="brand__name">Matrix</span>
     </a>
     <nav class="site-nav" aria-label="Site">
-      <a href="#estate">The estate</a>
-      <a href="#platform">Platform</a>
+      <a href="#explorer">The story</a>
+      <a href="#estate">The result</a>
+      <a href="#model">How it works</a>
       <a href="#security">Security</a>
-      <a href="#proof">Proof</a>
     </nav>
-    <a class="btn btn--solid btn--head" href="#briefing">Request briefing</a>
+    <a class="btn btn--solid btn--head" href="#briefing">Make a note</a>
   </div>
 </header>
 
@@ -59,132 +61,141 @@ if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
 <!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__inner">
-    <p class="eyebrow"><span class="eyebrow__idx">Matrix</span>the operating topology</p>
+    <p class="eyebrow"><span class="eyebrow__idx">Matrix</span>a connected business</p>
+<p class="concept-label"><span class="concept-dot"></span>Simulated sale · Scroll to follow</p>
     <h1 id="hero-title" class="hero__title">See the <em>whole</em> system.</h1>
-    <p class="hero__lede">Strategy, data, security, automation and observability — rendered as one living graph. Matrix maps every dependency in your estate, so change is bounded, controls hold, and nothing moves blind.</p>
+    <p class="hero__lede">One pair of shoes. Two buyers. Trace how a missed inventory update affects checkout, fulfillment and sales reporting.</p>
     <div class="hero__cta">
-      <a class="btn btn--solid" href="#briefing">Request an architecture briefing</a>
-      <a class="btn btn--ghost" href="#platform">Explore the platform</a>
+      <a class="btn btn--solid" href="#explorer">Follow the sale ↓</a>
+      <a class="btn btn--ghost" href="#estate">Try the fix</a>
     </div>
   </div>
   <dl class="hero__stats">
-    <div class="stat"><dt>dependencies mapped, median estate</dt><dd><span data-count="31400">31,400</span></dd></div>
-    <div class="stat"><dt>control functions, one posture</dt><dd><span data-count="6">6</span></dd></div>
-    <div class="stat"><dt>days to a governed map, median</dt><dd><span data-count="83">83</span></dd></div>
+    <div class="stat"><dt>business services</dt><dd><span data-count="8">8</span></dd></div>
+    <div class="stat"><dt>connections between services</dt><dd><span data-count="12">12</span></dd></div>
+    <div class="stat"><dt>live systems connected</dt><dd><span data-count="0">0</span></dd></div>
   </dl>
-  <a class="hero__cue" href="#estate" aria-label="Scroll to content"><span></span></a>
+  <a class="hero__cue" href="#explorer" aria-label="Scroll to content"><span></span></a>
 </section>
 
-<!-- ============ 01 · THE BLIND ESTATE ============ -->
+
+<!-- The same fixed graph travels from the hero through this incident. -->
+<section class="walk" id="explorer" aria-labelledby="walk-title">
+  <div id="platform" class="walk__stage">
+    <h2 id="walk-title" class="visually-hidden">How a missed inventory update affects a business</h2>
+    <div class="walk__visual" aria-hidden="true"></div>
+    <div class="walk__copy" aria-live="polite" aria-atomic="true">
+      <article class="beat" id="scene-1" data-signal="In-store sale" data-bridge="The website still shows one." data-color="#7af5c8">
+        <p class="beat__kicker"><span>01</span>Inventory</p>
+        <h3><span>The last pair</span> <em>sells in store.</em></h3>
+        <p class="beat__body">Stock for size 9 drops from one to zero. The website misses the update.</p>
+      </article>
+      <article class="beat" id="scene-2" data-signal="Order accepted" data-bridge="A packing slip prints." data-color="#70eaff">
+        <p class="beat__kicker"><span>02</span>Checkout</p>
+        <h3><span>Two buyers.</span> <em>One pair.</em></h3>
+        <p class="beat__body">Checkout uses the cached count and accepts a second order.</p>
+      </article>
+      <article class="beat" id="scene-3" data-signal="Shipment blocked" data-bridge="What counts as a sale?" data-color="#ffca70">
+        <p class="beat__kicker"><span>03</span>Fulfillment</p>
+        <h3><span>A packing slip.</span> <em>No shoes.</em></h3>
+        <p class="beat__body">The warehouse receives the order but has no stock to ship.</p>
+      </article>
+      <article class="beat" id="scene-4" data-signal="+1 sale · 0 shipped" data-bridge="Correct the stock count." data-color="#86bfff">
+        <p class="beat__kicker"><span>04</span>Sales report</p>
+        <h3><span>One extra sale.</span> <em>Nothing shipped.</em></h3>
+        <p class="beat__body">The report counts orders at checkout, before the warehouse confirms shipment.</p>
+      </article>
+      <article class="beat" id="scene-5" data-signal="Stock corrected" data-bridge="" data-color="#79ffb0">
+        <p class="beat__kicker"><span>05</span>Reconciliation</p>
+        <h3><span>Stop one sale,</span> <em>not the shop.</em></h3>
+        <p class="beat__body">Sync the count and notify the buyer. Only size 9 is sold out.</p>
+      </article>
+    </div>
+    <div class="walk__passing" aria-hidden="true">Last pair on shelf</div>
+    <div class="walk__transport">
+      <div class="walk__meter" aria-hidden="true"><span>Size 9</span><span class="walk__signal">Last pair on shelf</span></div>
+      <nav class="walk__nav" aria-label="Follow the sale">
+        <i class="walk__playhead" aria-hidden="true"></i>
+        <button type="button" aria-label="Sale: Inventory" aria-controls="scene-1"><span>01</span>Sale</button>
+        <button type="button" aria-label="Order: Checkout" aria-controls="scene-2"><span>02</span>Order</button>
+        <button type="button" aria-label="Pack: Fulfillment" aria-controls="scene-3"><span>03</span>Pack</button>
+        <button type="button" aria-label="Report: Sales report" aria-controls="scene-4"><span>04</span>Report</button>
+        <button type="button" aria-label="Fix: Reconciliation" aria-controls="scene-5"><span>05</span>Fix</button>
+      </nav>
+      <a href="#estate" class="walk__exit">See the result ↓</a>
+    </div>
+  </div>
+</section>
+
 <section class="estate solid" id="estate" aria-labelledby="estate-title">
   <div class="estate__inner">
     <div class="estate__copy">
-      <p class="eyebrow" data-reveal><span class="eyebrow__idx">01</span>the blind estate</p>
-      <h2 id="estate-title" class="section-title" data-reveal>Your estate is already a graph. <span class="dim">Nobody can see it.</span></h2>
-      <p class="section-lede" data-reveal>Every enterprise runs on a web of dependencies — services leaning on identities, identities on directories, pipelines on queues, controls on assumptions. The picture exists only in fragments: a wiki diagram from two re-orgs ago, a spreadsheet of servers, the one engineer who remembers why the firewall rule exists.</p>
-      <ul class="estate__frags" role="list">
-        <li data-reveal><strong>Change is blind.</strong> Every migration begins with archaeology.</li>
-        <li data-reveal><strong>Controls drift.</strong> What is enforced diverges from what is written.</li>
-        <li data-reveal><strong>Risk pools in the seams</strong> — between teams, clouds and eras.</li>
-      </ul>
+      <p class="eyebrow"><span class="eyebrow__idx">06</span>After the fix</p>
+      <h2 id="estate-title" class="section-title">Did the fix <em>reach the shopper?</em></h2>
+      <p class="section-lede">Compare size 9 with another size. Only the missing pair should be blocked at checkout.</p>
     </div>
-    <figure class="estate__photo" data-reveal>
-      <img src="assets/server-racks-dark.jpg" alt="Illustrated server racks and status lights" loading="lazy" decoding="async" />
-      <figcaption>The estate: an illustrated view of the infrastructure.</figcaption>
-    </figure>
+    <div class="stock-proof" role="group" aria-label="Try a size after the stock correction">
+      <div class="stock-proof__head"><span>Online store</span><span>Simulated stock</span></div>
+      <div class="stock-proof__sizes">
+        <button type="button" data-size="8" aria-pressed="false">8</button>
+        <button type="button" data-size="9" aria-pressed="true">9</button>
+        <button type="button" data-size="10" aria-pressed="false">10</button>
+      </div>
+      <div role="status" aria-atomic="true"><strong id="stock-message">Sold out</strong><p id="stock-explain">Size 9 · Checkout stops before payment. No packing slip is created.</p></div>
+    </div>
   </div>
-</section>
-
-<!-- ============ 02 · PLATFORM WALKTHROUGH (the graph is the stage) ============ -->
-<section class="walk" id="platform" aria-labelledby="walk-title">
-  <div class="walk__head">
-    <p class="eyebrow" data-reveal><span class="eyebrow__idx">02</span>the platform</p>
-    <h2 id="walk-title" class="section-title" data-reveal>One graph. <span class="dim">Five disciplines on it.</span></h2>
-    <p class="section-lede" data-reveal>The graph behind this page is the product. Each discipline is a lens on the same living topology — not a separate tool. Keep scrolling; the camera will take you around it.</p>
-  </div>
-
-  <div class="walk__steps">
-    <article class="step" data-cluster="0">
-      <div class="step__panel">
-        <p class="step__idx">01 · Strategy</p>
-        <h3 class="step__title">Map before you move.</h3>
-        <p class="step__body">Modernization starts as a graph query, not a slideshow. Matrix models the dependency web first, so sequencing, blast radius and cost are known before the first workload moves.</p>
-        <p class="step__note">Outputs: bounded change plans, dependency-ranked move groups.</p>
-      </div>
-    </article>
-    <article class="step" data-cluster="1">
-      <div class="step__panel">
-        <p class="step__idx">02 · Data fabric</p>
-        <h3 class="step__title">Silos broken. Controls intact.</h3>
-        <p class="step__body">A governed fabric threads lineage, access and policy through the data itself — so intelligence travels, and governance travels with it.</p>
-        <p class="step__note">Lineage tracked edge to edge; policy resolves per hop.</p>
-      </div>
-    </article>
-    <article class="step" data-cluster="2">
-      <div class="step__panel">
-        <p class="step__idx">03 · Security</p>
-        <h3 class="step__title">Posture that maps to reality.</h3>
-        <p class="step__body">Six CSF functions pinned to real identities, services and controls on the graph — not to a compliance binder. When the topology changes, posture recalculates.</p>
-        <p class="step__note">ATT&amp;CK-informed paths, recomputed on every change.</p>
-      </div>
-    </article>
-    <article class="step" data-cluster="3">
-      <div class="step__panel">
-        <p class="step__idx">04 · Automation</p>
-        <h3 class="step__title">Action inside a known radius.</h3>
-        <p class="step__body">Runbooks execute only where dependency and approval are both understood. The graph is the interlock: no known radius, no action.</p>
-        <p class="step__note">Every action ships with its blast-radius proof.</p>
-      </div>
-    </article>
-    <article class="step" data-cluster="4">
-      <div class="step__panel">
-        <p class="step__idx">05 · Observability</p>
-        <h3 class="step__title">The map that stays true.</h3>
-        <p class="step__body">Telemetry keeps the graph honest — state changes propagate live, so the picture you govern is the picture that exists.</p>
-        <p class="step__note">Drift between map and reality surfaces in minutes.</p>
-      </div>
-    </article>
+  <div class="trace-tools">
+  <details class="lab-details" id="lab-details"><summary><span>Look under the hood</span><small>Trace another change across the eight services</small><span class="lab-details-plus" aria-hidden="true">+</span></summary>
+   <div class="lab-details-body">
+  <div class="lab-examples" role="group" aria-label="Choose an example"><span class="lab-example-label">Try a change</span><button type="button" data-example="stock" aria-pressed="true"><span>01</span> Stock updates pause</button><button type="button" data-example="signin" aria-pressed="false"><span>02</span> Sign-in stops working</button><button type="button" data-example="prices" aria-pressed="false"><span>03</span> Product prices change</button></div>
+   <div class="lab-toolbar"><label>Choose any part<select id="lab-service"></select></label><label>Type of change<select id="lab-scenario"><option value="maintenance">Planned change</option><option value="unavailable" selected>Stops responding</option></select></label><label class="lab-checkbox"><input type="checkbox" id="lab-depth" checked> Follow knock-on effects too</label><button type="button" id="lab-reset" class="lab-reset">Reset example ↺</button></div>
+   <aside class="lab-inspector" aria-labelledby="lab-selected"><p class="eyebrow" id="lab-scenario-label">WHAT IF THIS PAUSES?</p><h3 id="lab-selected">Stock levels</h3><p id="lab-description"></p><div class="lab-takeaway"><strong id="lab-total">4</strong><span id="lab-impact-label">other parts to check</span></div><div class="lab-story"><p id="lab-first"></p><p id="lab-next"></p></div><button type="button" id="lab-brief" class="btn btn--solid">Put this in a planning note ↗</button></aside>
+   <div class="lab-technical"><div><h3 id="lab-technical-name"></h3><p id="lab-technical-description"></p></div><dl class="lab-facts"><div><dt>Sample team</dt><dd id="lab-owner"></dd></div><div><dt>Gets information from</dt><dd id="lab-dependencies"></dd></div><div><dt>Not traced in this view</dt><dd><span id="lab-unaffected">3</span> other parts — not a safety guarantee</dd></div></dl></div>
+   <div class="lab-routes"><div><h3>How the change can travel</h3><p id="lab-depth-note"></p><p id="lab-scenario-note" class="lab-note"></p><p class="lab-boundary">The eight services and twelve connections are synthetic. This traces dependencies, not failure probability: backups, delays, live measurements and recovery behavior are not modeled.</p></div><ul id="lab-impact-list"></ul></div>
+    <p id="lab-status" class="visually-hidden" role="status"></p>
+   </div>
+  </details>
   </div>
 </section>
 
 <!-- ============ 03 · OPERATING MODEL ============ -->
 <section class="model solid" id="model" aria-labelledby="model-title">
   <div class="model__inner">
-    <p class="eyebrow" data-reveal><span class="eyebrow__idx">03</span>operating model</p>
-    <h2 id="model-title" class="section-title" data-reveal>From raw signal <span class="dim">to governed outcome.</span></h2>
-    <div class="rail" role="list" aria-label="How Matrix processes enterprise signal">
+    <p class="eyebrow" data-reveal><span class="eyebrow__idx">07</span>Follow the evidence</p>
+    <h2 id="model-title" class="section-title" data-reveal>How to catch it <em>next time.</em></h2>
+    <div class="rail" role="list" aria-label="From a missed update to a decision">
       <svg class="rail__line" viewBox="0 0 1200 8" preserveAspectRatio="none" aria-hidden="true">
         <path class="rail__path" d="M4 4 H1196" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
       <div class="station" role="listitem" data-reveal>
         <span class="station__dot" aria-hidden="true"></span>
         <h3 class="station__name">Signal</h3>
-        <p class="station__note">Cloud, identity, network, apps — ingested as one stream.</p>
+        <p class="station__note">Compare the receipt with the online stock count.</p>
       </div>
       <div class="station" role="listitem" data-reveal>
         <span class="station__dot" aria-hidden="true"></span>
-        <h3 class="station__name">Graph</h3>
-        <p class="station__note">Entities resolved, dependencies drawn.</p>
+        <h3 class="station__name">Source</h3>
+        <p class="station__note">Find the last update the stock service sent.</p>
       </div>
       <div class="station" role="listitem" data-reveal>
         <span class="station__dot" aria-hidden="true"></span>
-        <h3 class="station__name">Governance</h3>
-        <p class="station__note">Policy attaches to nodes and travels with them.</p>
+        <h3 class="station__name">Direct links</h3>
+        <p class="station__note">Check reservations and packing slips first.</p>
       </div>
       <div class="station" role="listitem" data-reveal>
         <span class="station__dot" aria-hidden="true"></span>
-        <h3 class="station__name">Controls</h3>
-        <p class="station__note">Enforced at the edge of change.</p>
+        <h3 class="station__name">Indirect links</h3>
+        <p class="station__note">Trace checkout into the shop page and reports.</p>
       </div>
       <div class="station" role="listitem" data-reveal>
         <span class="station__dot" aria-hidden="true"></span>
-        <h3 class="station__name">Automation</h3>
-        <p class="station__note">Approval- and radius-aware execution.</p>
+        <h3 class="station__name">Action</h3>
+        <p class="station__note">Hold orders only for the size in question.</p>
       </div>
       <div class="station" role="listitem" data-reveal>
         <span class="station__dot" aria-hidden="true"></span>
-        <h3 class="station__name">Outcome</h3>
-        <p class="station__note">Bounded change, faster response, lower drift.</p>
+        <h3 class="station__name">Verify</h3>
+        <p class="station__note">Test a second order. It should now be refused.</p>
       </div>
     </div>
   </div>
@@ -194,18 +205,18 @@ if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
 <section class="security solid" id="security" aria-labelledby="security-title">
   <div class="security__inner">
     <div class="security__copy">
-      <p class="eyebrow" data-reveal><span class="eyebrow__idx">04</span>posture</p>
-      <h2 id="security-title" class="section-title" data-reveal>Six functions. <span class="dim">One continuous posture.</span></h2>
-      <p class="section-lede" data-reveal>Matrix treats security as a property of the graph, not a department. Every function reads from — and writes back to — the same topology.</p>
+      <p class="eyebrow" data-reveal><span class="eyebrow__idx">08</span>Security</p>
+      <h2 id="security-title" class="section-title" data-reveal>Who can change <em>the count?</em></h2>
+      <p class="section-lede" data-reveal>A stock update can go missing by accident. It can also be changed by the wrong person. Here’s how the shop can prepare for both.</p>
       <ul class="security__legend" role="list">
-        <li data-fn="0" data-reveal><strong>Govern</strong> — accountability and risk ownership</li>
-        <li data-fn="1" data-reveal><strong>Identify</strong> — assets, data, dependencies</li>
-        <li data-fn="2" data-reveal><strong>Protect</strong> — controls and identity boundaries</li>
-        <li data-fn="3" data-reveal><strong>Detect</strong> — anomalies on live signal</li>
-        <li data-fn="4" data-reveal><strong>Respond</strong> — contained, approval-aware</li>
-        <li data-fn="5" data-reveal><strong>Recover</strong> — restore to known-good state</li>
+        <li data-fn="0" data-reveal><strong>Govern</strong> — Name the person responsible for the stock count.</li>
+        <li data-fn="1" data-reveal><strong>Identify</strong> — List every service that relies on that count.</li>
+        <li data-fn="2" data-reveal><strong>Protect</strong> — Limit who can edit stock or cancel an order.</li>
+        <li data-fn="3" data-reveal><strong>Detect</strong> — Flag a receipt that never updates the website.</li>
+        <li data-fn="4" data-reveal><strong>Respond</strong> — Hold the affected size and contact the buyer.</li>
+        <li data-fn="5" data-reveal><strong>Recover</strong> — Sync the count and test checkout again.</li>
       </ul>
-      <p class="security__annot" data-reveal>Threat-informed: ATT&amp;CK techniques mapped to live paths, not PDFs.</p>
+      <p class="security__annot" data-reveal>An example using the six functions of the NIST Cybersecurity Framework.</p>
     </div>
     <figure class="ring" data-reveal aria-label="Radial diagram of the six NIST CSF functions: Govern, Identify, Protect, Detect, Respond, Recover.">
       <svg class="ring__svg" viewBox="-32 -32 544 544" aria-hidden="true">
@@ -214,67 +225,48 @@ if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
         <g class="ring__labels"></g>
         <g class="ring__hub">
           <text x="240" y="232" text-anchor="middle" class="ring__hubk">CSF</text>
-          <text x="240" y="258" text-anchor="middle" class="ring__hubv">governed</text>
+          <text x="240" y="258" text-anchor="middle" class="ring__hubv">inventory</text>
         </g>
       </svg>
     </figure>
   </div>
 </section>
 
-<!-- ============ 05 · PROOF ============ -->
-<section class="proof solid" id="proof" aria-labelledby="proof-title">
-  <div class="proof__inner">
-    <p class="eyebrow" data-reveal><span class="eyebrow__idx">05</span>in operation</p>
-    <h2 id="proof-title" class="section-title visually-hidden">Results in operation</h2>
-    <div class="proof__grid">
-      <div class="bignum" data-reveal>
-        <span class="bignum__v">−72%</span>
-        <span class="bignum__k">change-related incidents, year-one median</span>
-      </div>
-      <div class="bignum" data-reveal>
-        <span class="bignum__v">14×</span>
-        <span class="bignum__k">faster dependency discovery than manual survey</span>
-      </div>
-      <div class="bignum" data-reveal>
-        <span class="bignum__v">100%</span>
-        <span class="bignum__k">of automated actions carry blast-radius proof</span>
-      </div>
-    </div>
-    <blockquote class="proof__quote" data-reveal>
-      <p>“The change board stopped arguing about whose diagram was right. There is one map now — and it argues back.”</p>
-      <cite>VP Infrastructure, global logistics group</cite>
-    </blockquote>
-    <div class="proof__strip" aria-hidden="true">
-      <img src="assets/network-switch-cables.jpg" alt="" loading="lazy" decoding="async" />
-      <img src="assets/cabling-fiber.jpg" alt="" loading="lazy" decoding="async" />
-    </div>
-  </div>
-</section>
+<!-- ============ 05 · IMPLEMENTATION ============ -->
+<section class="proof solid" id="proof" aria-labelledby="proof-title"><div class="proof__inner">
+<p class="eyebrow"><span class="eyebrow__idx">09</span>behind the concept</p>
+<h2 id="proof-title" class="section-title">Behind <em>the map.</em></h2>
+<p class="section-lede">Juan Higuera built Matrix around a fictional shop. Its connections are defined in code. The sale is an example of what could happen, not a live incident.</p>
+<div class="proof__grid lab-proof"><div><h3>Connected services</h3><p>Selection, dependency paths and impact counts come from the same eight-service model. Direct and indirect views are computed, not staged screenshots.</p></div><div><h3>Designed for access</h3><p>Scroll or use the chapter controls. The text describes the full path even without 3D, and reduced motion switches directly between steps.</p></div><div><h3>What’s simulated</h3><p>The particles around the five services illustrate activity. The shop, orders and sizes are examples. No live inventory changes.</p></div></div>
+<div class="lab-case-actions"><a class="btn btn--ghost" href="../index.html">← Back to Site Showcase</a><a class="btn btn--ghost" href="https://juanh-portfolio.netlify.app/#contact">Contact Juan through his portfolio ↗</a></div>
+<div class="proof__strip" aria-hidden="true"><img src="assets/network-switch-cables.jpg" alt="" loading="lazy" decoding="async"><img src="assets/cabling-fiber.jpg" alt="" loading="lazy" decoding="async"></div>
+</div></section>
 
 <!-- ============ 06 · BRIEFING ============ -->
 <section class="briefing solid" id="briefing" aria-labelledby="briefing-title">
   <div class="briefing__inner">
     <div class="briefing__lead">
-      <p class="eyebrow" data-reveal><span class="eyebrow__idx">06</span>begin</p>
-      <h2 id="briefing-title" class="section-title" data-reveal>Open an architecture briefing.</h2>
-      <p class="section-lede" data-reveal>Bring one environment. In forty-five minutes we map its interlocks live — dependency risk, control gaps, and the safe order of change.</p>
+      <p class="eyebrow" data-reveal><span class="eyebrow__idx">10</span>Your notes</p>
+      <h2 id="briefing-title" class="section-title" data-reveal>Plan your <em>next check.</em></h2>
+      <p class="section-lede" data-reveal>Prepare a draft from your sample scenario. This tool does not send an inquiry or promise a response. You can copy or download the result, then choose whether to contact Juan through his portfolio.</p>
     </div>
     <form class="briefing__form" novalidate data-reveal>
       <div class="bfield">
-        <label for="f-name">Operator</label>
-        <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+        <label for="f-name">Draft label (optional)</label>
+        <input id="f-name" name="name" type="text" placeholder="e.g. Shop stock review" maxlength="120" />
       </div>
       <div class="bfield">
-        <label for="f-email">Signal address</label>
-        <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@enterprise.com" required />
+        <label for="f-question">What would you like to explore?</label>
+        <textarea id="f-question" name="question" rows="3" minlength="8" maxlength="2400" required placeholder="How can we stop duplicate orders when stock goes offline?" aria-describedby="brief-privacy"></textarea>
       </div>
       <div class="bfield bfield--wide">
         <label for="f-env">Environment</label>
-        <input id="f-env" name="env" type="text" placeholder="Cloud · identity · data estate — one line" />
+        <textarea id="f-env" name="env" rows="5" maxlength="5000" placeholder="Use a sample graph scenario, or add a non-sensitive note."></textarea>
       </div>
-      <button class="btn btn--solid btn--submit" type="submit">Request briefing</button>
+      <p id="brief-privacy" class="lab-boundary">Local draft only. Do not enter credentials or sensitive infrastructure details. This page does not retain the draft after reload.</p><button id="prepare-brief" class="btn btn--solid btn--submit" type="button">Prepare local draft</button><button id="clear-brief" type="button" class="lab-reset">Clear draft</button>
       <p class="briefing__status" role="status" aria-live="polite"></p>
     </form>
+    <div id="brief-output" class="brief-output" hidden><h3>Your local brief</h3><p>Not sent. Review before sharing.</p><textarea id="brief-draft" rows="12" readonly aria-label="Prepared briefing draft"></textarea><div class="lab-case-actions"><button type="button" id="copy-brief" class="btn btn--ghost">Select text to copy</button><button type="button" id="download-brief" class="btn btn--ghost">Download .txt</button></div><p id="draft-status" role="status"></p></div>
   </div>
 </section>
 </main>
@@ -283,20 +275,20 @@ if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
   <div class="foot__inner">
     <div class="foot__brand">
       <span class="foot__mark">Matrix</span>
-      <p class="foot__line">The operating topology. Map the system before you move it.</p>
+      <p class="foot__line">One sale. Four places to check.</p>
     </div>
     <nav class="foot__nav" aria-label="Footer">
-      <div><h3>Platform</h3><a href="#platform">Disciplines</a><a href="#model">Operating model</a><a href="#estate">The estate</a></div>
-      <div><h3>Security</h3><a href="#security">Posture</a><a href="#proof">In operation</a></div>
-      <div><h3>Company</h3><a href="#briefing">Briefings</a><a href="#top">Top</a></div>
+      <div><h3>Platform</h3><a href="#explorer">Shop story</a><a href="#model">Operating model</a><a href="#estate">The result</a></div>
+      <div><h3>Security</h3><a href="#security">Stock controls</a><a href="#proof">Behind the concept</a></div>
+      <div><h3>Concept</h3><a href="#briefing">Local brief</a><a href="#top">Top</a></div>
     </nav>
-    
+
   </div>
 </footer>
 
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="js/hero.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-<script type="module" src="js/main.js"></script>
+<script src="js/app.js" defer></script>
 <div role="contentinfo" aria-label="Website copyright" class="jh-credit"><span>Website design &amp; development © 2026 Juan Higuera.</span><a href="licenses.html">Licenses</a></div></body>
 </html>
