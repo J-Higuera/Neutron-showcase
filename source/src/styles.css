@@ -405,6 +405,15 @@ body.reveal-armed [data-reveal].revealed {
   border: 1px solid var(--line-strong);
 }
 
+/* Keep the Frondosa catalog heading legible when the card narrows. */
+.world-media:has(img[src*="/frondosa-nursery-shop."]) {
+  container: nursery-preview / inline-size;
+}
+
+@container nursery-preview (max-width: 480px) {
+  .world-media .world-chip { display: none; }
+}
+
 .world-chip {
   display: inline-block;
   background: rgba(3, 4, 9, 0.85);
