@@ -3,35 +3,14 @@ export default function Colophon() {
     <footer className="colophon" id="colophon">
       <div className="colophon-grid">
         <div className="colophon-brand">
-          <p className="colophon-mark">SITE SHOWCASE</p>
-          <p className="colophon-tag">
-            Eight web experiences. Planned, built, reviewed, and shipped.
-          </p>
+          <p className="colophon-mark">Juan Higuera</p>
+          <p className="colophon-tag">Have a project in mind?</p>
+          <a className="discuss" href="https://juanh-portfolio.netlify.app/#contact" rel="noreferrer">Discuss a project ↗</a>
         </div>
         <div className="colophon-facts mono">
-          <p>THIS PAGE — HAND-WRITTEN WEBGL PULSAR + REACT BITS COMPONENTS</p>
-          <p>THE WORLDS — 8 WEB EXPERIENCES, LINKED LIVE ABOVE</p>
-          <p>
-            BUILT WITH{' '}
-            <a href="https://reactbits.dev" target="_blank" rel="noreferrer">
-              REACT BITS
-            </a>
-            {' · '}GSAP{' · '}LENIS{' · '}OGL{' · '}REACT
-          </p>
-          <p>
-            <a
-              href="https://github.com/J-Higuera/Neutron-showcase"
-              target="_blank"
-              rel="noreferrer"
-            >
-              SITE SHOWCASE SOURCE ↗
-            </a>
-          </p>
+          <p>WEBGL PULSAR · REACT · <a href="https://reactbits.dev" rel="noreferrer">REACT BITS</a></p>
+          <a href="#hero">Back to the top ↑</a>
         </div>
-      </div>
-      <div className="colophon-bar mono">
-        <span>PSR J2035+22 · SIGNAL NOMINAL</span>
-        <span>MMXXVI</span>
       </div>
     </footer>
   );

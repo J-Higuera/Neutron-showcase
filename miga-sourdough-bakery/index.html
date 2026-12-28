@@ -11,11 +11,9 @@
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#f7f1e5">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23351e13'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23fff7e8'%3Em%3C/text%3E%3C/svg%3E">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pickup.css">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -47,7 +45,7 @@
         <a href="#bakes">Bakes</a>
         <a href="#pickup">Pickup</a>
       </nav>
-      <a class="button small header-cta" href="#pickup">Reserve</a>
+      <button class="button small header-cta" type="button" data-pickup aria-haspopup="dialog" aria-controls="pickup-ticket">Pickup demo</button>
       <span class="bake-progress" aria-hidden="true"></span>
     </header>
 
@@ -64,14 +62,14 @@
           </h1>
           <p class="hero-lede" data-hero-fade>Slow sourdough for the kind of morning that asks for a torn heel of bread, salted butter, and nothing hurried.</p>
           <div class="hero-actions" data-hero-fade aria-label="Primary actions">
-            <a class="button primary" href="#pickup">Reserve this week</a>
+            <button class="button primary" type="button" data-pickup aria-haspopup="dialog" aria-controls="pickup-ticket">Try Sunday pickup</button>
             <a class="button ghost" href="#bakes">See the bake list</a>
           </div>
         </div>
-        <aside class="hero-note" data-hero-fade aria-label="This week at Miga">
-          <span class="note-kicker">This Sunday</span>
-          <strong>12 country loaves</strong>
-          <span>Pickup 9:30&ndash;11:00 &middot; starter fed Friday night</span>
+        <aside class="hero-note" data-hero-fade aria-label="Next bake at Miga">
+          <span class="note-kicker">Next bake &middot; pickup demo</span>
+          <strong><time data-sunday>Sunday</time></strong>
+          <span>Porch pickup &middot; 9:30&ndash;11:00 am</span>
         </aside>
         <div class="marquee" data-hero-fade aria-hidden="true">
           <div class="marquee-track">
@@ -145,33 +143,33 @@
       <section class="menu section" id="bakes">
         <div class="menu-board" data-reveal>
           <div class="board-top">
-            <p class="eyebrow">weekly bake list</p>
-            <p class="board-date">posted Wednesdays</p>
+            <p class="eyebrow">bake list &middot; demo</p>
+            <p class="board-date">9:30&ndash;11:00 am</p>
           </div>
-          <h2>Small batches, posted every Wednesday.</h2>
+          <h2><time data-sunday>Sunday morning</time></h2>
           <div class="bake-list" aria-label="Miga weekly menu">
-            <article class="bake-item">
+            <article class="bake-item" data-bake="country" data-stock="12" data-limit="2">
               <div>
                 <h3>Country loaf</h3>
                 <p>White, whole wheat, rye &middot; blistered crust &middot; mild tang</p>
               </div>
               <strong>$12</strong>
             </article>
-            <article class="bake-item">
+            <article class="bake-item" data-bake="sesame" data-stock="3" data-limit="2">
               <div>
                 <h3>Sesame batard</h3>
                 <p>Toasted sesame, tender chew, nutty finish</p>
               </div>
               <strong>$14</strong>
             </article>
-            <article class="bake-item">
+            <article class="bake-item" data-bake="olive" data-stock="0" data-limit="1">
               <div>
                 <h3>Olive &amp; herb</h3>
                 <p>Castelvetrano olives, rosemary, olive oil gloss</p>
               </div>
               <strong>$15</strong>
             </article>
-            <article class="bake-item">
+            <article class="bake-item" data-bake="focaccia" data-stock="4" data-limit="3">
               <div>
                 <h3>Morning focaccia</h3>
                 <p>Soft squares, flaky salt, garlic oil, pickup warm</p>
@@ -179,10 +177,11 @@
               <strong>$6</strong>
             </article>
           </div>
-          <p class="board-note">Preorders close Friday at noon or when the bench is full.</p>
+          <p class="board-note">The list turns over Friday at noon. Sample stock only.</p>
+          <button class="button primary" type="button" data-pickup aria-haspopup="dialog" aria-controls="pickup-ticket">Choose your bakes</button>
         </div>
         <figure class="menu-photo arch" data-reveal>
-          <img loading="lazy" decoding="async" src="assets/scored-crust.jpg" width="1600" height="2000" alt="Artisan sourdough loaf with a fern pattern scored into its flour-dusted crust" data-parallax>
+          <div class="photo-window"><img loading="lazy" decoding="async" src="assets/scored-crust.jpg" width="1600" height="2000" alt="Artisan sourdough loaf with a fern pattern scored into its flour-dusted crust" data-parallax></div>
           <figcaption>Every loaf leaves the oven signed &mdash; a blade, a fern, a Sunday.</figcaption>
         </figure>
       </section>
@@ -210,7 +209,7 @@
             </div>
             <div>
               <dt>Pickup</dt>
-              <dd>Sun 9:30&ndash;11:00</dd>
+              <dd>Sun 9:30&ndash;11:00 am</dd>
             </div>
           </dl>
         </div>
@@ -229,18 +228,18 @@
 
       <section class="pickup section" id="pickup">
         <div class="pickup-panel" data-reveal>
-          <p class="eyebrow">preorder rhythm</p>
-          <h2>Send a note, choose a loaf, pick up on Sunday.</h2>
+          <p class="eyebrow">Pickup demo &middot; <time data-sunday>Sunday</time></p>
+          <h2>A warm bag on the porch.</h2>
           <ol class="pickup-flow">
-            <li><span>01</span>Text or email your order by Friday noon.</li>
-            <li><span>02</span>I confirm the bake and tuck your name on a bag.</li>
-            <li><span>03</span>Sunday 9:30&ndash;11:00, the bag is still warm.</li>
+            <li><span>01</span>Pick a loaf or two from the Sunday batch.</li>
+            <li><span>02</span>Choose a half hour between 9:30 and 11 am.</li>
+            <li><span>03</span>Check your bag and finish the demo. No order is sent or payment taken.</li>
           </ol>
-          <a class="button primary large" href="mailto:hello@migabakery.example?subject=Sunday%20Miga%20preorder">hello@migabakery.example</a>
+          <button class="button primary large" type="button" data-pickup aria-haspopup="dialog" aria-controls="pickup-ticket">Try Sunday pickup</button>
         </div>
         <div class="pickup-side">
           <figure class="pickup-photo" data-reveal>
-            <img loading="lazy" decoding="async" src="assets/morning-counter.jpg" width="1600" height="1197" alt="A morning table set with bread and milk" data-parallax>
+            <div class="photo-window"><img loading="lazy" decoding="async" src="assets/morning-counter.jpg" width="1600" height="1197" alt="A morning table set with bread and milk" data-parallax></div>
             <figcaption>Pickup is a porch table, a paper bag, and bread still talking as it cools.</figcaption>
           </figure>
           <div class="pickup-card" data-reveal>
@@ -263,10 +262,51 @@
       </div>
     </footer>
 
+    <dialog id="pickup-ticket" aria-labelledby="ticket-title" aria-describedby="demo-note">
+      <div class="ticket-art" aria-hidden="true">
+        <img src="assets/scored-crust.jpg" alt="" class="selected">
+        <img src="assets/morning-counter.jpg" alt="">
+        <img src="assets/hero.jpg" alt="">
+        <img src="assets/crumb-hands.jpg" alt="">
+        <span>Miga</span>
+        <em>Slow bread &middot; warm mornings</em>
+      </div>
+      <div class="ticket-paper">
+        <div class="ticket-head">
+          <span class="note-kicker">Pickup demo &nbsp; / &nbsp; <span id="stage"></span></span>
+          <button type="button" id="ticket-close" aria-label="Close pickup demo">&times;</button>
+        </div>
+        <div class="ticket-body">
+          <h2 id="ticket-title" tabindex="-1"></h2>
+          <p class="ticket-date"><time data-sunday></time> &middot; Porch pickup</p>
+          <div id="bake-picker"></div>
+          <fieldset id="time-picker" hidden>
+            <legend>Choose a pickup window.</legend>
+          </fieldset>
+          <div id="bag-review" hidden>
+            <div class="review-head"><h3>In the bag</h3><button type="button" data-edit="0">Edit bakes</button></div>
+            <ul id="bag-lines"></ul>
+            <div class="review-head"><h3>Pickup time</h3><button type="button" data-edit="1">Edit time</button></div>
+            <p id="bag-time"></p>
+            <p id="finish-note" hidden>Nothing was sent, reserved or charged. Enjoy a slow morning.</p>
+          </div>
+          <p id="ticket-hint" role="status"></p>
+        </div>
+        <div class="ticket-tail">
+          <div class="ticket-actions">
+            <div id="bag-total" role="status" aria-atomic="true"></div>
+            <button type="button" id="ticket-next" class="button primary"></button>
+          </div>
+          <p id="demo-note">Demo only. No real order or payment.</p>
+        </div>
+      </div>
+    </dialog>
+
     <div class="grain" aria-hidden="true"></div>
 
     <script defer src="assets/vendor/gsap.min.js"></script>
     <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+    <script defer src="pickup.js"></script>
     <script defer src="script.js"></script>
   <div role="contentinfo" aria-label="Website copyright" class="jh-credit"><span>Website design &amp; development © 2026 Juan Higuera.</span><a href="licenses.html">Licenses</a></div></body>
 </html>

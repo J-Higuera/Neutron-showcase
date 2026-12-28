@@ -10,6 +10,7 @@ const springValues = {
 
 export default function TiltedCard({
   imageSrc,
+  warmImage = false,
   altText = 'Tilted card image',
   captionText = '',
   containerHeight = '300px',
@@ -102,12 +103,12 @@ export default function TiltedCard({
           scale
         }}
       >
-        {/* NEUTRON patch: lazy + async decode — one instance per world, and
-            none must compete with the hero for first-paint bandwidth */}
+        {/* NEUTRON patch: warm alternate lead cards without prioritizing them over the hero. */}
         <motion.img
           src={imageSrc}
           alt={altText}
-          loading="lazy"
+          loading={warmImage ? 'eager' : 'lazy'}
+          fetchPriority={warmImage ? 'low' : 'auto'}
           decoding="async"
           className="tilted-card-img"
           style={{

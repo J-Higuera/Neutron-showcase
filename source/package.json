@@ -1,15 +1,13 @@
 {
   "name": "site-showcase",
   "version": "1.0.0",
-  "description": "Site Showcase — eight web experiences in one collection.",
+  "description": "Site Showcase \u2014 eight web experiences in one collection.",
   "type": "module",
   "scripts": {
-    "generate:roster": "node scripts/generate-roster.mjs",
-    "verify:roster": "node scripts/verify-roster.mjs",
-    "generate:thumbs": "node scripts/generate-thumbs.mjs",
-    "dev": "npm run generate:roster && vite --host 0.0.0.0",
-    "build": "npm run generate:roster && vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "verify:roster": "node verify.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "build": "node verify.mjs && vite build",
+    "preview": "vite preview --host 127.0.0.1"
   },
   "license": "ISC",
   "dependencies": {

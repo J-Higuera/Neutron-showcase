@@ -14,8 +14,11 @@
     />
     <link rel="stylesheet" href="assets/fonts/fonts.css" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="local.css" />
   <style>.jh-credit{position:relative;z-index:1;display:flex;gap:.7em 1.5em;flex-wrap:wrap;justify-content:center;align-items:center;background:#202421;color:#f4f4ee;padding:18px 20px;font:normal 13px/1.6 system-ui,sans-serif;letter-spacing:.015em;text-align:center}.jh-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}.jh-credit a:focus-visible{outline:2px solid currentColor;outline-offset:4px}@media(max-width:700px){body:has(.mobile-sticky) .jh-credit{padding-bottom:100px}}</style></head>
   <body>
+    <div class="preview-notice"><a href="../index.html">← Preview gallery</a><span>LOCAL CONCEPT STORE · Fictional products, illustrative prices/specs. No stock, orders or payments.</span></div>
+    <noscript><p class="preview-notice">JavaScript is needed for this local product demo. No purchases are available.</p></noscript>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <div class="welcome-reveal" aria-hidden="true">
@@ -39,9 +42,9 @@
             id="site-search"
             name="q"
             type="search"
-            placeholder="Search by product, port, chip, delivery window..."
+            placeholder="Search products, ports or specs…"
           />
-          <button type="submit">Search</button>
+          <button type="button" data-search>Search</button>
         </form>
 
         <nav class="nav-links" aria-label="Primary navigation">
@@ -51,12 +54,12 @@
           <a href="#support">Support</a>
         </nav>
 
-        <div class="utility-strip" aria-label="Store status">
+        <div class="utility-strip" role="group" aria-label="Store status">
           <button class="utility-chip menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav">
             Menu
           </button>
-          <button class="utility-chip" type="button">ZIP 94107 <span data-delivery="aero-day">next delivery</span></button>
-          <a class="utility-chip" href="#support">Expert online</a>
+          <button class="utility-chip" type="button" data-info="delivery">Delivery demo</button>
+          <a class="utility-chip" href="#support">Support guide</a>
           <a class="cart-chip" href="#checkout" aria-label="Shortlist contains 0 items">
             <span class="cart-led" aria-hidden="true"></span>
             <span>Shortlist</span>
@@ -75,27 +78,27 @@
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-statement">
-          <p class="eyebrow">Premium electronics marketplace</p>
+          <p class="eyebrow">Electronics marketplace concept</p>
           <h1 id="hero-title">Electronics with proof beside the price.</h1>
           <p class="hero-copy">
-            Chewa pairs every device with the specs, delivery timing, protection terms,
-            compatibility notes, and support path you need before checkout.
+            Explore a local store concept with illustrative specs, compatibility notes,
+            editable shortlists and a sandbox checkout. No real retailer or services are connected.
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="#categories">Shop verified picks</a>
+            <a class="button primary" href="#categories">Explore demo picks</a>
             <a class="button secondary" href="#compare">Compare devices</a>
           </div>
-          <div class="proof-chips" aria-label="Chewa buying assurances">
-            <span>In-stock windows before checkout</span>
-            <span>30-day returns</span>
-            <span>Protection terms shown up front</span>
+          <div class="proof-chips" tabindex="0" role="region" aria-label="Concept store notes; scroll horizontally">
+            <span>Illustrative inventory</span>
+            <span>Example return policy</span>
+            <span>Optional demo protection</span>
           </div>
         </div>
 
-        <div class="cockpit" aria-label="Shortlist Builder commerce surface">
+        <div class="cockpit" role="region" aria-label="Shortlist Builder commerce surface">
           <div class="cockpit-topbar">
-            <span class="mono">SHORTLIST BUILDER / LIVE STOCK</span>
-            <span class="status positive">Support online</span>
+            <span class="mono">SHORTLIST BUILDER / DEMO INVENTORY</span>
+            <span class="status positive">Store demo</span>
           </div>
 
           <div class="shortlist-stack">
@@ -106,8 +109,8 @@
               />
               <div class="device-copy">
                 <div class="device-head">
-                  <span class="mono">LAPTOP / VERIFIED</span>
-                  <span class="rating">4.8</span>
+                  <span class="mono">LAPTOP / CONCEPT</span>
+                  <span class="rating">DEMO</span>
                 </div>
                 <h2>AeroBook Pro 14</h2>
                 <p>32GB unified memory, 1TB SSD, 14 inch OLED, Wi-Fi 7.</p>
@@ -118,7 +121,7 @@
                 </div>
                 <div class="buy-row">
                   <strong>$1,449</strong>
-                  <span class="status positive">In stock</span>
+                  <span class="status positive">Demo item</span>
                   <span data-delivery="aero-window">Next eligible pickup / next eligible delivery</span>
                 </div>
               </div>
@@ -151,32 +154,14 @@
             </article>
           </div>
 
-          <aside class="comparison-drawer" aria-label="Pinned comparison drawer">
-            <div class="drawer-title">
-              <span class="mono">COMPARE DRAWER</span>
-              <strong>3 devices</strong>
-            </div>
-            <dl>
-              <div><dt>Display</dt><dd>OLED vs 5K IPS vs signal map</dd></div>
-              <div><dt>Battery</dt><dd>18h rated / monitor powers laptop</dd></div>
-              <div><dt>Ports</dt><dd>TB4, HDMI, SD, USB-C 96W</dd></div>
-              <div><dt>Protection</dt><dd>Eligible terms surfaced</dd></div>
-              <div><dt>Delivery window</dt><dd data-delivery="aero-window">Next eligible pickup / next eligible delivery</dd></div>
-            </dl>
+          <aside class="comparison-drawer" aria-label="Chosen comparison">
+            <span class="mono">YOUR COMPARISON</span><div id="hero-comparison"></div>
+            <a class="button secondary" href="#compare">Inspect selected specs</a>
           </aside>
-
-          <aside class="confidence-panel" aria-label="Checkout confidence panel">
-            <span class="mono">CHECKOUT CONFIDENCE</span>
-            <div class="subtotal"><span>Subtotal</span><strong>$2,597</strong></div>
-            <label class="toggle-line">
-              <input type="checkbox" checked />
-              Add 2-year protection where eligible
-            </label>
-            <ul>
-              <li><span></span>Delivery date locked before payment</li>
-              <li><span></span>30-day return window starts on delivery</li>
-              <li><span></span>Expert chat: setup + compatibility</li>
-            </ul>
+          <aside class="confidence-panel" aria-label="Live shortlist summary">
+            <span class="mono">YOUR LOCAL SHORTLIST</span>
+            <div class="subtotal"><span>Demo total</span><strong data-live-total>$0</strong></div>
+            <a class="button secondary" href="#checkout">Edit items + protection</a>
           </aside>
         </div>
       </section>
@@ -190,7 +175,7 @@
               alt="A premium laptop and tablet in clean retail lighting"
             />
             <div class="serial-plate">
-              <span class="mono">CHW-AERO14 / STOCK VERIFIED</span>
+              <span class="mono">CHW-AERO14 / CONCEPT MODEL</span>
               <strong>AeroBook Pro 14</strong>
               <small>14 inch OLED / 32GB / 1TB / Wi-Fi 7</small>
             </div>
@@ -208,10 +193,10 @@
               <article><strong>Fast enough for</strong><span>editing, dev, multi-display work</span></article>
               <article><strong>Desk setup</strong><span>one-cable USB-C PD with external display</span></article>
               <article><strong>Travel</strong><span>18h rated battery and 2.9 lb carry weight</span></article>
-              <article><strong>Support</strong><span>2-year protection eligible with expert setup chat</span></article>
+              <article><strong>Support</strong><span>Optional illustrative protection; no live chat</span></article>
             </div>
 
-            <div class="spec-switcher" aria-label="AeroBook evidence tabs">
+            <div class="spec-switcher" role="group" aria-label="AeroBook evidence tabs">
               <div class="tab-list" role="tablist" aria-label="Product evidence">
                 <button class="spec-tab is-active" type="button" role="tab" aria-selected="true" data-spec="display">
                   Display
@@ -241,12 +226,12 @@
             <dl>
               <div><dt>Stock</dt><dd data-delivery="aero-pickup-day">Available for next eligible pickup</dd></div>
               <div><dt>Delivery</dt><dd data-delivery="aero-date-zip">Next eligible delivery to 94107</dd></div>
-              <div><dt>Returns</dt><dd>30 days, reset checklist included</dd></div>
-              <div><dt>Warranty</dt><dd>1-year maker warranty visible</dd></div>
+              <div><dt>Returns</dt><dd>Example 30-day policy, not an offer</dd></div>
+              <div><dt>Warranty</dt><dd>Illustrative only; no maker warranty</dd></div>
               <div><dt>Protection</dt><dd>2-year accidental plan eligible</dd></div>
-              <div><dt>Expert chat</dt><dd>Online now</dd></div>
+              <div><dt>Expert chat</dt><dd>Local guide only</dd></div>
             </dl>
-            <button class="button primary add-button" type="button" data-add-item>Add to shortlist</button>
+            <button class="button primary add-button" type="button" data-add-item="aero">Add to shortlist</button>
             <a class="button secondary" href="#protection">View protection terms</a>
           </aside>
         </div>
@@ -261,7 +246,7 @@
           </p>
         </div>
         <div class="category-layout">
-          <div class="category-belt" aria-label="Scrollable category belt">
+          <div class="category-belt" role="group" aria-label="Scrollable category belt">
             <button class="category-card is-active" type="button" data-category="laptops">
               <span>Laptops</span><strong>Memory / ports / battery</strong><small>Creator and travel systems</small>
             </button>
@@ -294,8 +279,8 @@
             </button>
           </div>
 
-          <aside class="recommend-panel" aria-live="polite">
-            <span class="mono">RECOMMENDED SHORTLIST</span>
+          <aside class="recommend-panel"><p id="results-status" role="status"></p>
+            <span class="mono">SEARCH + CATEGORY RESULTS</span><div class="filter-tools"><button type="button" class="button secondary" data-all>All categories</button><button type="button" class="button secondary" data-reset>Reset search</button></div>
             <h3 data-rec-title>Laptop systems ready to compare</h3>
             <div class="recommend-list" data-rec-list></div>
           </aside>
@@ -314,160 +299,37 @@
           </label>
         </div>
 
-        <div class="matrix-wrap">
-          <table class="comparison-matrix">
-            <caption>
-              Comparison of Chewa verified devices
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Decision point</th>
-                <th scope="col">AeroBook Pro 14</th>
-                <th scope="col">StudioView 5K Dock Monitor</th>
-                <th scope="col">MeshCore Wi-Fi 7 Kit</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="diff">
-                <th scope="row">Best for</th>
-                <td>Mobile creative, dev, and travel work</td>
-                <td>One-cable desk, color work, multitasking</td>
-                <td>Low-latency whole-home coverage</td>
-              </tr>
-              <tr class="diff">
-                <th scope="row">Performance / standard</th>
-                <td>M-series-class 10-core chip</td>
-                <td>5K 60Hz panel with dock controller</td>
-                <td>Wi-Fi 7 tri-band mesh with MLO</td>
-              </tr>
-              <tr class="diff">
-                <th scope="row">Display or signal quality</th>
-                <td>14 inch OLED, HDR, P3 color</td>
-                <td>27 inch 5K IPS, HDR600, matte option</td>
-                <td>320 MHz channels where supported</td>
-              </tr>
-              <tr class="diff">
-                <th scope="row">Ports / compatibility</th>
-                <td>2x Thunderbolt, HDMI, SD, MagSafe-class charge</td>
-                <td>USB-C 96W PD, HDMI, Ethernet, 3x USB</td>
-                <td>2.5GbE WAN/LAN, wired backhaul</td>
-              </tr>
-              <tr class="diff">
-                <th scope="row">Battery or power</th>
-                <td>18h rated battery</td>
-                <td>Powers supported laptops up to 96W</td>
-                <td>Three compact AC-powered nodes</td>
-              </tr>
-              <tr>
-                <th scope="row">Delivery window</th>
-                <td data-delivery="aero-window">Next eligible pickup / next eligible delivery</td>
-                <td data-delivery="studio-window">Next delivery / store pickup varies</td>
-                <td data-delivery="mesh-window">Next eligible shipping / next-day available</td>
-              </tr>
-              <tr>
-                <th scope="row">Warranty/protection</th>
-                <td>1-year warranty, 2-year accidental eligible</td>
-                <td>3-year panel coverage eligible</td>
-                <td>2-year replacement plan eligible</td>
-              </tr>
-              <tr class="diff">
-                <th scope="row">Return risk note</th>
-                <td>Check HDMI/SD needs before choosing ultralight models</td>
-                <td>Verify desk depth and laptop charging wattage</td>
-                <td>Map wall materials and wired backhaul needs</td>
-              </tr>
-              <tr>
-                <th scope="row">Support path</th>
-                <td>Pre-purchase chat, setup checklist, repair routing</td>
-                <td>Desk compatibility review and cable validation</td>
-                <td>Coverage planning and node placement guide</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="mobile-compare-cards" aria-label="Mobile product comparison cards">
-          <article class="compare-product-card is-open">
-            <div class="mobile-card-head">
-              <span class="mono">DEVICE 01 / HIGHLIGHTED</span>
-              <h3>AeroBook Pro 14</h3>
-              <p>$1,449 / OLED / <span data-delivery="aero-pickup-day-short">next eligible pickup</span></p>
-            </div>
-            <dl>
-              <div class="diff"><dt>Best for</dt><dd>Mobile creative, dev, and travel work</dd></div>
-              <div class="diff"><dt>Performance / standard</dt><dd>M-series-class 10-core chip</dd></div>
-              <div class="diff"><dt>Display or signal quality</dt><dd>14 inch OLED, HDR, P3 color</dd></div>
-              <div class="diff"><dt>Ports / compatibility</dt><dd>2x Thunderbolt, HDMI, SD, MagSafe-class charge</dd></div>
-              <div><dt>Delivery window</dt><dd data-delivery="aero-window">Next eligible pickup / next eligible delivery</dd></div>
-              <div><dt>Warranty/protection</dt><dd>1-year warranty, 2-year accidental eligible</dd></div>
-              <div class="diff"><dt>Return risk note</dt><dd>Check HDMI/SD needs before choosing ultralight models</dd></div>
-              <div><dt>Support path</dt><dd>Pre-purchase chat, setup checklist, repair routing</dd></div>
-            </dl>
-          </article>
-
-          <details class="compare-product-card">
-            <summary class="mobile-card-head">
-              <span class="mono">DEVICE 02</span>
-              <h3>StudioView 5K Dock Monitor</h3>
-              <p>$799 / 5K dock / <span data-delivery="studio-day">next delivery</span></p>
-            </summary>
-            <dl>
-              <div class="diff"><dt>Best for</dt><dd>One-cable desk, color work, multitasking</dd></div>
-              <div class="diff"><dt>Performance / standard</dt><dd>5K 60Hz panel with dock controller</dd></div>
-              <div class="diff"><dt>Display or signal quality</dt><dd>27 inch 5K IPS, HDR600, matte option</dd></div>
-              <div class="diff"><dt>Ports / compatibility</dt><dd>USB-C 96W PD, HDMI, Ethernet, 3x USB</dd></div>
-              <div><dt>Delivery window</dt><dd data-delivery="studio-window">Next delivery / store pickup varies</dd></div>
-              <div><dt>Warranty/protection</dt><dd>3-year panel coverage eligible</dd></div>
-              <div class="diff"><dt>Return risk note</dt><dd>Verify desk depth and laptop charging wattage</dd></div>
-              <div><dt>Support path</dt><dd>Desk compatibility review and cable validation</dd></div>
-            </dl>
-          </details>
-
-          <details class="compare-product-card">
-            <summary class="mobile-card-head">
-              <span class="mono">DEVICE 03</span>
-              <h3>MeshCore Wi-Fi 7 Kit</h3>
-              <p>$349 / Wi-Fi 7 / <span data-delivery="mesh-ship-day-short">next eligible shipping</span></p>
-            </summary>
-            <dl>
-              <div class="diff"><dt>Best for</dt><dd>Low-latency whole-home coverage</dd></div>
-              <div class="diff"><dt>Performance / standard</dt><dd>Wi-Fi 7 tri-band mesh with MLO</dd></div>
-              <div class="diff"><dt>Display or signal quality</dt><dd>320 MHz channels where supported</dd></div>
-              <div class="diff"><dt>Ports / compatibility</dt><dd>2.5GbE WAN/LAN, wired backhaul</dd></div>
-              <div><dt>Delivery window</dt><dd data-delivery="mesh-window">Next eligible shipping / next delivery available</dd></div>
-              <div><dt>Warranty/protection</dt><dd>2-year replacement plan eligible</dd></div>
-              <div class="diff"><dt>Return risk note</dt><dd>Map wall materials and wired backhaul needs</dd></div>
-              <div><dt>Support path</dt><dd>Coverage planning and node placement guide</dd></div>
-            </dl>
-          </details>
-        </div>
+        <p class="compare-help">Choose up to three products from search results. Start with two to compare. Specs are illustrative, not independently verified.</p>
+        <div id="chosen-products" class="chosen-products"></div>
+        <div class="matrix-wrap" tabindex="0" role="region" aria-label="Selected product specifications; scroll horizontally on small screens"><table class="comparison-matrix" id="comparison-table"></table></div>
+        <div id="compatibility" class="compatibility" aria-live="polite"></div>
       </section>
 
       <section class="specs-band" aria-labelledby="specs-title">
         <div class="wide-heading">
           <p class="eyebrow">Proof & protection</p>
           <h2 id="specs-title">Specs without the spec fog.</h2>
-          <p>Chewa turns standards, repair records, and device checks into buying consequences before checkout.</p>
+          <p>Illustrative verification checklist only. No devices have been inspected, diagnosed or certified in this concept store.</p>
         </div>
         <div class="label-grid">
           <article>
             <span class="mono">DIAGNOSTIC PASS</span>
-            <h3>Battery health, ports, display, cameras, radios, and thermals checked.</h3>
+            <h3>A real diagnostic would check battery health, ports, display, cameras, radios and thermals.</h3>
             <p>Answers: did the device pass the failure points that create returns?</p>
           </article>
           <article>
             <span class="mono">CLEAN IMEI / ESN</span>
-            <h3>Activation lock clear and carrier status visible where it matters.</h3>
+            <h3>Verify activation lock and carrier status for a real device.</h3>
             <p>Answers: can this phone, tablet, or connected device activate cleanly?</p>
           </article>
           <article>
             <span class="mono">DATA SCRUB</span>
-            <h3>NIST-style sanitization language attached to returns and trade-ins.</h3>
+            <h3>Request verified data sanitization for returns and trade-ins.</h3>
             <p>Answers: what reset and data handling path applies before resale?</p>
           </article>
           <article>
             <span class="mono">PARTS HISTORY</span>
-            <h3>Condition grade, repair history, and replaced parts shown up front.</h3>
+            <h3>Ask for condition grade, repair history and replaced parts.</h3>
             <p>Answers: what changed on this device before it reached the cart?</p>
           </article>
         </div>
@@ -480,49 +342,30 @@
             alt="Close-up of laptop ports, HDMI, USB-C, and braided cable on a clean dark desk"
           />
           <div class="ticket-card">
-            <span class="mono">SUPPORT TRANSCRIPT</span>
+            <span class="mono">ILLUSTRATIVE COMPATIBILITY QUESTION</span>
             <p>“Will the StudioView power my AeroBook and still run Ethernet?”</p>
-            <strong>Yes. Use the 96W USB-C PD port and the included certified cable.</strong>
+            <strong>In this demo, the 96W port meets the AeroBook’s modeled 65W requirement. Actual 5K support, cables and firmware must be verified.</strong>
           </div>
         </div>
         <div class="ops-copy">
           <p class="eyebrow">Fulfillment, trust, support</p>
-          <h2 id="support-title">The operational details stay visible through checkout.</h2>
+          <h2 id="support-title">Understand the demo before you choose.</h2>
           <div class="ops-grid">
-            <article><span>Delivery label</span><strong>See delivery windows before checkout.</strong><p>Same and next-day options appear by ZIP, with two-hour pickup windows where available.</p></article>
-            <article id="protection"><span>Warranty card</span><strong>Coverage shown beside eligible products.</strong><p>Accidental damage, extended coverage, repair, replacement, and store credit paths are listed before purchase.</p></article>
-            <article><span>Condition grade</span><strong>Battery health and repair notes stay attached.</strong><p>Device grade, replaced parts, clean IMEI/ESN, and activation-lock status are surfaced before payment.</p></article>
-            <article><span>Privacy reset</span><strong>Data wipe confirmation for phones, laptops, and cameras.</strong><p>NIST-style data scrub language travels with repair, trade-in, and return workflows.</p></article>
+            <article><span>Delivery label</span><strong>See delivery windows before checkout.</strong><p>No live shipping, pickup or ZIP lookup. Actual delivery estimates would require an authorized retailer and address.</p></article>
+            <article id="protection"><span>Warranty card</span><strong>Coverage shown beside eligible products.</strong><p>Illustrative two-year plan only: $79 per eligible laptop, $49 per monitor, $29 per networking kit. No insurer, policy, service or coverage is provided.</p></article>
+            <article><span>Condition grade</span><strong>Battery health and repair notes stay attached.</strong><p>These are example checks, not claims that a real device passed. Confirm serial-specific condition and carrier status before a real purchase.</p></article>
+            <article><span>Privacy reset</span><strong>Data wipe confirmation for phones, laptops, and cameras.</strong><p>No device data is collected or erased here. A real return requires a verified reset process; this demo is not a sanitization certificate.</p></article>
           </div>
         </div>
       </section>
 
       <section class="checkout-flow" id="checkout" aria-labelledby="checkout-title">
-        <div>
-          <p class="eyebrow">Checkout flow</p>
-          <h2 id="checkout-title">Start with proof. Checkout when the shortlist is ready.</h2>
-          <p>
-            Build a bundle, compare consequences, confirm delivery, then buy with the support path already attached.
-          </p>
-          <div class="checkout-actions">
-            <button class="button primary add-button" type="button" data-add-item>Build my shortlist</button>
-            <a class="button secondary" href="#support">Talk to a Chewa expert</a>
-          </div>
+        <div><p class="eyebrow">Your local shortlist</p><h2 id="checkout-title">A considered setup. Not an order.</h2>
+          <p>Edit quantities, check the fit and explore optional protection. Demo prices are USD; tax and delivery are not calculated. No payment or personal details are requested.</p>
+          <p id="persistence-note"></p><p id="cart-status" role="status"></p>
+          <div class="checkout-actions"><a class="button secondary" href="#categories">Find another product</a><button type="button" class="button secondary" data-clear>Clear shortlist</button></div>
         </div>
-        <aside class="bundle-summary" aria-label="Sample checkout bundle">
-          <span class="mono">SAMPLE BUNDLE / READY</span>
-          <div class="bundle-line"><strong>AeroBook Pro 14</strong><span>$1,449</span></div>
-          <div class="bundle-line"><strong>StudioView 5K Dock Monitor</strong><span>$799</span></div>
-          <div class="bundle-line"><strong>USB-C 96W certified cable</strong><span>$39</span></div>
-          <div class="bundle-line"><strong>MeshCore Wi-Fi 7 Kit</strong><span>$349</span></div>
-          <dl>
-            <div><dt>Delivery window</dt><dd data-delivery="aero-window">Next eligible pickup / next eligible delivery</dd></div>
-            <div><dt>Protection</dt><dd>Eligible items marked before payment</dd></div>
-            <div><dt>Return window</dt><dd>30 days from delivery</dd></div>
-            <div><dt>Support</dt><dd>Online now</dd></div>
-          </dl>
-          <div class="bundle-total"><span>Subtotal</span><strong>$2,636</strong></div>
-        </aside>
+        <aside class="bundle-summary" aria-label="Editable shortlist"><span class="mono">YOUR ITEMS / LOCAL ONLY</span><div id="cart-items"></div><div id="cart-totals"></div><button type="button" class="button primary" id="review-checkout">Review sandbox checkout</button><p class="fine-print">No order, reservation or payment will be created.</p></aside>
       </section>
     </main>
 
@@ -532,35 +375,36 @@
           <span class="brand-mark" aria-hidden="true"><span></span></span>
           <span class="brand-text">Chewa</span>
         </a>
-        <p>Premium electronics with specs, protection, delivery, and support proven before checkout.</p>
+        <p>A fictional electronics marketplace by Juan Higuera. Explore product decisions locally; no store, live support or real services are connected.</p>
         <form class="stock-alerts">
-          <label for="stock-email">Stock alerts</label>
+          <label for="stock-email">Stock alerts · demo only</label>
           <div>
-            <input id="stock-email" type="email" placeholder="you@example.com" />
-            <button type="submit">Join</button>
+            <input id="stock-email" type="email" autocomplete="off" placeholder="you@example.com" />
+            <button type="button" data-newsletter>Preview</button>
           </div>
+          <p class="fine-print">No mailing list is connected. Your email is not stored or sent.</p><p id="newsletter-status" role="status"></p>
         </form>
       </div>
       <nav aria-label="Footer shop categories">
         <h2>Shop</h2>
-        <a href="#categories">Laptops</a>
-        <a href="#categories">Phones</a>
-        <a href="#categories">Monitors</a>
-        <a href="#categories">Networking</a>
+        <a href="#categories" data-filter="laptops">Laptops</a>
+        <a href="#categories" data-filter="phones">Phones</a>
+        <a href="#categories" data-filter="monitors">Monitors</a>
+        <a href="#categories" data-filter="networking">Networking</a>
       </nav>
       <nav aria-label="Footer support">
         <h2>Support</h2>
-        <a href="#support">Expert chat</a>
-        <a href="#support">Repair paths</a>
-        <a href="#support">Shipping & returns</a>
-        <a href="#support">Privacy reset</a>
+        <button type="button" data-info="support">Expert chat</button>
+        <button type="button" data-info="repair">Repair paths</button>
+        <button type="button" data-info="delivery">Shipping & returns</button>
+        <button type="button" data-info="privacy">Privacy reset</button>
       </nav>
       <nav aria-label="Footer policies">
         <h2>Programs</h2>
-        <a href="#protection">Protection plans</a>
-        <a href="#support">Trade-in</a>
-        <a href="#support">Recycling</a>
-        <a href="#support">Company</a>
+        <button type="button" data-info="protection">Protection plans</button>
+        <button type="button" data-info="trade">Trade-in</button>
+        <button type="button" data-info="recycle">Recycling</button>
+        <button type="button" data-info="company">Company</button>
       </nav>
     </footer>
 
@@ -569,6 +413,7 @@
       <a class="button primary" href="#checkout">Start</a>
     </div>
 
+    <div class="toast" id="action-status" role="status"></div><dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="mono">CHEWA / STORE DEMO</span><button type="button" class="button secondary" data-close>Close</button></div><h2 id="dialog-title"></h2><div id="dialog-body"></div></dialog>
     <script src="script.js"></script>
   <div role="contentinfo" aria-label="Website copyright" class="jh-credit"><span>Website design &amp; development © 2026 Juan Higuera.</span><a href="licenses.html">Licenses</a></div></body>
 </html>

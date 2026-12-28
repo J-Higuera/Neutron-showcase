@@ -1,0 +1,66 @@
+[
+  {
+    "folder": "matrix-infrastructure",
+    "name": "Matrix",
+    "tag": "Infrastructure",
+    "premise": "If a store stops getting stock updates, can shoppers still check out?",
+    "decision": "I traced one missed stock update from checkout to packing and reporting. Scroll to see how the error spreads.",
+    "proof": "Check size 9 after the fix, then try another size. Only the sold-out pair should be unavailable."
+  },
+  {
+    "folder": "frondosa-nursery-shop",
+    "name": "Frondosa Nursery Shop",
+    "tag": "Plant shop",
+    "premise": "Browse the nursery, narrow the selection by light or pet safety, and pick supplies for your plants.",
+    "decision": "I made the catalog filters work together, so you can compare plants as you shop. Pots and supplies show dimensions, materials and uses instead of plant care instructions.",
+    "proof": "Try combining indirect light with pet-friendly plants, then clear the filters to browse supplies. Checkout is a demo."
+  },
+  {
+    "folder": "miga-sourdough-bakery",
+    "name": "Miga",
+    "tag": "Bakery",
+    "premise": "Choose your bread, check what’s sold out and pick a time to collect your bag.",
+    "decision": "I built the pickup flow around a single Sunday menu. Each quantity changes the subtotal, and sold-out loaves stay visible so the menu still makes sense.",
+    "proof": "Change a quantity after reviewing your pickup time. The date follows a weekly cutoff. No stock is reserved."
+  },
+  {
+    "folder": "3d-model-viewer",
+    "name": "3D Model Viewer",
+    "tag": "3D tools",
+    "premise": "Turn a brass camera in the light, inspect its mesh or open a model of your own.",
+    "decision": "I built the inspection tools around one local scene. Changing the surface or light keeps the camera angle, so you can compare details without losing your place.",
+    "proof": "Inspect a credited sample model, switch to wireframe, reset the view and capture a still. Your own files stay on your device."
+  },
+  {
+    "folder": "chewa-electronics",
+    "name": "Chewa Electronics",
+    "tag": "Electronics",
+    "premise": "Compare specs, check the connections and see the cost of a complete setup.",
+    "decision": "I connected search, comparison and the shortlist to the same product records. The checkout reads selected quantities and prices rather than displaying a fixed sample order.",
+    "proof": "Add a laptop and display, reload, then edit the quantity. The demo uses the current link to remember your shortlist when browser storage is blocked. No payment is taken."
+  },
+  {
+    "folder": "triple-play-studio",
+    "name": "Triple Play Studio",
+    "tag": "Studio planner",
+    "premise": "Turn a project type and budget into a plan you can review before making an inquiry.",
+    "decision": "I linked the planning choices to the brief so visitors don’t have to enter the same information twice. The review step shows what would be shared.",
+    "proof": "I tested all 16 combinations of project stage and budget against the brief. The studio is fictional and the draft stays on your device."
+  },
+  {
+    "folder": "movie-library",
+    "name": "Movie Library",
+    "tag": "Film collection",
+    "premise": "Search a collection by memory, change a cover or rescue a film you just deleted.",
+    "decision": "I paired the theater entrance with a searchable shelf of illustrated film covers. Search tolerates missing letters, and you can undo edits and deletions.",
+    "proof": "Search “bby drver”, delete the result and undo it. Export keeps your sample shelf portable without touching the live library."
+  },
+  {
+    "folder": "kiln-clay-portland",
+    "name": "Kiln & Clay",
+    "tag": "Ceramics",
+    "premise": "Choose a vessel, see how the glaze changes it and take home a commission sheet.",
+    "decision": "I tied the image, finish and estimate to one selection. The sheet carries that combination forward so a customer can compare options without starting over.",
+    "proof": "Try a vase in Moss Celadon, change the quantity and reopen the sheet from a bookmark. The images are AI-generated and no order is placed."
+  }
+]

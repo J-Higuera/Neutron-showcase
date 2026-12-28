@@ -32,7 +32,7 @@ export default function Hero() {
   }, []);
 
   const scrollToWorlds = () => {
-    document.getElementById('worlds')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('worlds')?.scrollIntoView({ behavior: 'auto' });
   };
 
   return (
@@ -40,13 +40,13 @@ export default function Hero() {
       <PulsarHero />
 
       <div className="hero-frame mono">
-        <span>SITE SHOWCASE · WEB COLLECTION</span>
-        <span>PSR J2035+22</span>
+        <div className="signature"><strong>Juan Higuera</strong><span>Web Designer &amp; Developer</span></div>
+        <a className="discuss" href="https://juanh-portfolio.netlify.app/#contact" rel="noreferrer">Discuss a project <span aria-hidden="true">↗</span></a>
       </div>
 
       <div className="hero-center">
         <p className="hero-kicker mono">
-          {arrival ? 'EIGHT DISTINCT WEB EXPERIENCES' : <DecryptedText
+          {arrival || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'EIGHT DISTINCT WEB EXPERIENCES' : <DecryptedText
             text="EIGHT DISTINCT WEB EXPERIENCES"
             animateOn="view"
             sequential
@@ -66,11 +66,10 @@ export default function Hero() {
           ))}
         </h1>
         <p className="hero-sub">
-          One collection. Eight worlds in orbit — distinct identities,
-          considered interactions, and complete web experiences.
+          From an interactive 3D workbench to a ceramics studio. Explore the projects and see how I built them.
         </p>
         <div className="hero-actions">
-          <Magnet padding={60} magnetStrength={9}>
+          <Magnet disabled={matchMedia('(prefers-reduced-motion: reduce)').matches} padding={60} magnetStrength={9}>
             <StarBorder
               as="button"
               color="#9db8ff"
@@ -78,19 +77,19 @@ export default function Hero() {
               className="hero-cta"
               onClick={scrollToWorlds}
             >
-              DESCEND INTO ORBIT
+              Explore the work ↓
             </StarBorder>
           </Magnet>
         </div>
       </div>
 
       <div className="hero-foot mono">
-        <span>BEAM SWEEP · 0.088 HZ</span>
+        <span>SELECTED WORK</span>
         <span className="hero-scrollcue">
           SCROLL
           <i />
         </span>
-        <span>8 BODIES · 4 ORBITS</span>
+        <span>PSR J2035+22</span>
       </div>
     </header>
   );

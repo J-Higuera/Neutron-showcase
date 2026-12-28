@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Library</title>
+    <link rel="stylesheet" href="rail-first-paint.css">
+    <script>
+    // Arm before any body content can paint. If skipped or timed out, never close over a visible page.
+    (() => {
+        const mq = matchMedia('(prefers-reduced-motion: reduce)');
+        if (mq.matches || window.top !== window || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+        const root = document.documentElement;
+        root.dataset.railBoot = '';
+        const release = () => {
+            delete root.dataset.railBoot; clearTimeout(timer);
+            for (const type of ['pointerdown', 'keydown', 'pagehide']) window.removeEventListener(type, release, true);
+            mq.removeEventListener('change', release); window.releaseRailBoot = undefined;
+        };
+        const timer = setTimeout(release, 1800);
+        for (const type of ['pointerdown', 'keydown', 'pagehide']) window.addEventListener(type, release, true);
+        mq.addEventListener('change', release); window.releaseRailBoot = release;
+    })();
+    </script>
+    <link rel="stylesheet" href="library.css">
+    <link rel="stylesheet" href="react-rail.css">
+    <link rel="preload" href="react-rail.js?boot=2" as="script">
+    <link rel="preload" href="velvet-night.webp" as="image" media="(prefers-reduced-motion: no-preference)">
+<style>.jh-credit{position:relative;z-index:1;display:flex;gap:.7em 1.5em;flex-wrap:wrap;justify-content:center;align-items:center;background:#202421;color:#f4f4ee;padding:18px 20px;font:normal 13px/1.6 system-ui,sans-serif;letter-spacing:.015em;text-align:center}.jh-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}.jh-credit a:focus-visible{outline:2px solid currentColor;outline-offset:4px}@media(max-width:700px){body:has(.mobile-sticky) .jh-credit{padding-bottom:100px}}</style>
+  <link rel="icon" type="image/webp" href="art/7.webp">
+</head>
+
+<body>
+    <div id="library-curtains" hidden aria-hidden="true"></div>
+    <script src="react-rail.js?boot=2" defer></script>
+    <header>
+      <span class="brand"><i></i>Screening room</span>
+      <div class="exit-button"><a href="../index.html#movie-library" aria-label="Exit to Site Showcase"><strong>EXIT</strong></a></div>
+      <span class="edition">Sample collection</span>
+    </header>
+    <main>
+      <div class="intro">
+        <div><p class="eyebrow">Personal collection <span>/</span> <span id="total"></span></p>
+          <h1>Movie <em>Library</em></h1>
+        </div>
+        <div class="actions"><button id="transfer">Import / export</button><button id="add" class="primary">＋ Add film</button></div>
+      </div>
+      <div class="tools">
+        <label class="find"><svg viewBox="0 0 24 24" width="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Find films" id="search" placeholder="Find films…"></label>
+        <select id="order" aria-label="Sort films"><option value="original">Shelf order</option><option value="name">Title A–Z</option><option value="new">Newest year</option><option value="old">Oldest year</option></select>
+      </div>
+      <div id="categories" role="group" aria-label="Categories"></div>
+      <p id="session"></p>
+      <div id="notice" role="status"></div>
+      <section id="editor" hidden aria-label="Film editor">
+        <img alt="" id="sample">
+        <div class="fields"><h2 id="editLabel">Add film</h2>
+          <div class="row"><label>Title<input maxlength="120" id="title" required placeholder="Film title"></label>
+          <label>Year <small>optional</small><input maxlength="4" inputmode="numeric" id="year" placeholder="YYYY"></label>
+          <label>Category<input maxlength="40" id="genre" list="options" placeholder="My films"></label><datalist id="options"></datalist></div>
+          <div class="row"><button id="cover">Change art</button><button id="cancel">Cancel</button><button class="primary" id="save">Save film</button><button id="remove">Delete</button></div>
+          <p role="alert" id="error"></p>
+        </div>
+      </section>
+      <section id="exchange" hidden aria-label="Collection transfer"><h2>Move your collection</h2>
+        <p>Copy this JSON to keep a backup. To add films, paste a backup or enter one title per line, with an optional year. Existing films are kept.</p>
+        <textarea rows="5" aria-label="Film list or backup" id="data"></textarea>
+        <div class="row"><button id="selectAll">Select backup</button><button id="blank">Clear field</button><button id="merge" class="primary">Import films</button><button id="dismiss">Close</button></div>
+        <p role="alert" id="importError"></p>
+      </section>
+      <p class="sr" aria-live="polite" id="count"></p>
+      <div id="output" class="movie-grid"></div>
+      <p class="note">Select a film to edit its details or change the cover. <span>Sample collection · No changes to your live library.</span></p>
+    </main>
+    <footer>Website design &amp; development © 2025–2026 Juan Higuera · <a href="licenses.html">Artwork &amp; licenses</a></footer>
+    <script type="module" src="library.js"></script>
+</body></html>

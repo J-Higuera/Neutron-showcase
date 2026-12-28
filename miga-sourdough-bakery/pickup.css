@@ -1,0 +1,147 @@
+/* Local Latin faces, same families as Miga's original sheet. See licenses.html. */
+@font-face { font-family: Fraunces; src: url(assets/fraunces.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url(assets/instrument-sans.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+/* Initial fragment navigation must finish before ScrollTrigger's load refresh. */
+html:not(.miga-ready) { scroll-behavior: auto; }
+button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: not-allowed; }
+.button.primary:disabled { background: #ded6c9; color: #554739; transform: none; box-shadow: none; }
+.site-header:not(.is-scrolled) { background: linear-gradient(var(--cream) -44%,transparent); }
+.site-nav { padding: .48rem 1.25rem; border-radius: 40px; transition: background-color .45s ease; }
+.site-header:not(.is-scrolled) .site-nav { background: #fcf7ece0; }
+@media (min-width: 961px) and (max-width: 1100px) {
+  .hero .hero-inner { max-width: 55vw; }
+}
+@media (min-width: 641px) {
+  .hero { padding-bottom: max(5.5rem, 11vh); }
+}
+.eyebrow, .step-kicker, .proof-list dt, .note-kicker, .bake-item strong { color: #914214; }
+.hero-title { font-size: clamp(2.65rem, 7.4vw, 6rem); letter-spacing: -.04em; }
+.hero-title .line { padding-right: .06em; }
+.hero-inner { max-width: 45rem; }
+.hero-note { bottom: max(5.4rem, 13vh); }
+.hero-note strong { font-size: clamp(1.06rem, 1.6vw, 1.35rem); }
+.menu h2 { font-size: clamp(2rem, 3.6vw, 3.15rem); }
+.board-top { flex-wrap: wrap; gap: .35rem 1rem; }
+.menu-board .button { margin-top: 1.35rem; }
+.bake-item small { display: block; margin-top: .25rem; font-size: .82rem; font-weight: 600; color: var(--crust); }
+.sold h3, .sold p, .bake-item.sold strong { color: #766756; }
+.sold h3 { text-decoration: line-through; text-decoration-thickness: 1px; }
+.bake-item.sold small { color: #993e18; }
+.photo-window { overflow: hidden; border-radius: inherit; }
+.menu-photo.arch, .pickup-photo { overflow: visible; }
+.menu-photo figcaption { padding-inline: .7rem; }
+@media(max-width: 640px) {
+  .hero-title { font-size: clamp(2.35rem, 11.8vw, 4rem); }
+  .hero .eyebrow { font-size: .74rem; letter-spacing: .16em; }
+  .hero-actions .button { font-size: .91rem; padding-inline: .95rem; }
+  .hero-actions .ghost { background: #fcf8efbd; }
+  .menu-board { padding: 1.35rem; }
+  .menu, .pickup { grid-template-columns: minmax(0,1fr); }
+}
+
+/* The pickup slip: a changing photograph, one sheet of flour paper, a torn edge. */
+html:has(#pickup-ticket[open]) { overflow: hidden; }
+#pickup-ticket {
+  --pad: clamp(1.35rem, 3.5vw, 2.9rem);
+  margin: auto;
+  width: min(62rem, 94vw);
+  height: min(42rem, 93dvh);
+  max-height: none;
+  max-width: none;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--flour);
+  color: var(--ink);
+  box-shadow: 0 30px 90px #21100666;
+  overflow: hidden;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+#pickup-ticket[open] { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); }
+#pickup-ticket::backdrop { background: #221508aa; backdrop-filter: blur(6px); }
+.ticket-art { position: relative; isolation: isolate; overflow: hidden; color: var(--flour); padding: 1.9rem 2rem; display: flex; flex-direction: column; justify-content: space-between; background: var(--char); }
+.ticket-art img, .ticket-art::before { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: 0; transition: opacity .85s ease, transform 2.8s ease; transform: scale(1.07); }
+.ticket-art img.selected { opacity: 1; transform: scale(1); }
+.ticket-art::before { content: ''; z-index: -1; opacity: 1; background: linear-gradient(#1e0f04ab, transparent 36%, transparent 65%, #1e0f04c4); }
+.ticket-art::after { content: ''; position: absolute; right: -1px; top: 0; height: 100%; width: 6px; background: radial-gradient(circle at 100% 50%, var(--flour) 4px, transparent 4.5px) 0 0 / 6px 14px; }
+.ticket-art span { font: 600 2.25rem/1 var(--font-display); letter-spacing: -.045em; }
+.ticket-art em { font: italic 1.05rem/1.3 var(--font-display); }
+.ticket-paper { min-height: 0; display: grid; grid-template-rows: auto minmax(0,1fr) auto; background: radial-gradient(ellipse at right bottom, var(--cream), transparent 70%); }
+.ticket-head, .ticket-actions, .ticket-row, .review-head, #bag-lines li { display: flex; justify-content: space-between; align-items: center; gap: .65rem; }
+.ticket-head { padding: 1.3rem var(--pad) .7rem; }
+#ticket-close { font: 400 1.65rem/1 var(--font-body); border-radius: 50%; width: 44px; height: 44px; border: 1px solid var(--line); transition: background .25s; }
+#ticket-close:hover { background: var(--paper); }
+.ticket-body { padding: .35rem var(--pad) 1.15rem; overflow: auto; overscroll-behavior: contain; }
+#ticket-title { font-size: clamp(2.2rem, 4vw, 3.35rem); letter-spacing: -.045em; outline: none; text-align: left; }
+.ticket-date { font-size: .94rem; margin: .55rem 0 1.35rem; color: var(--crust); }
+.ticket-row { border-top: 1px solid var(--line); min-height: 4.6rem; padding: .6rem 0; }
+.ticket-row h3, .review-head h3 { font-size: 1.2rem; letter-spacing: -.02em; }
+.ticket-row p { font-size: .87rem; margin-top: .2rem; font-weight: 600; }
+.ticket-row p span { font-weight: 400; }
+.ticket-row.sold strong { color: #933b12; text-transform: uppercase; font-size: .72rem; letter-spacing: .09em; transform: rotate(-4deg); border: 1px solid; padding: .16rem .65rem; border-radius: 4px; margin-inline: .6rem; white-space: nowrap; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid #bea68b; border-radius: 30px; transition: background .3s; }
+.filled .stepper { background: var(--paper); border-color: transparent; }
+.stepper button { font-size: 1.35rem; height: 44px; width: 44px; border-radius: 50%; line-height: 1; transition: .25s ease; }
+.stepper button:disabled { color: #a49480; }
+.stepper button:hover:enabled { background: var(--crust); color: var(--flour); }
+.qty { min-width: 1.65rem; text-align: center; font-weight: 600; }
+#ticket-hint { font-size: .86rem; margin-top: .55rem; color: var(--crust); }
+#time-picker { border: 0; min-width: 0; }
+#time-picker legend { font-weight: 600; margin-bottom: .75rem; }
+#time-picker label { display: flex; align-items: center; gap: 1rem; margin-bottom: .6rem; padding: .87rem 1.2rem; border: 1px solid #bfaa94; border-radius: .85rem; cursor: pointer; font: 500 1.15rem/1.45 var(--font-display); transition: background .3s; }
+#time-picker input { height: 1.1rem; width: 1.1rem; accent-color: var(--crust); }
+#time-picker label:is(:hover,:has(:checked)) { border-color: var(--crust); background: var(--paper); }
+[data-edit] { text-decoration: underline; text-underline-offset: .24em; font-size: .9rem; font-weight: 600; color: var(--crust); min-height: 44px; }
+.review-head { border-top: 1px solid var(--line); min-height: 44px; }
+#bag-lines { list-style: none; margin: 0 0 1rem; }
+#bag-lines li { padding: .15rem 0; }
+#bag-lines small { color: var(--crust); margin-left: .5rem; }
+#finish-note { margin-top: 1.5rem; font: italic 1.1rem/1.5 var(--font-display); color: var(--crust); }
+.ticket-tail { padding: 1.1rem var(--pad) 1.4rem; border-top: 1px dashed #ad9071; }
+#bag-total { display: grid; font-size: .85rem; line-height: 1.35; }
+#bag-total strong { font: 560 1.8rem/1.1 var(--font-display); }
+#ticket-next { min-width: 47%; }
+#ticket-next::after { content: '→'; font-size: 1.25em; line-height: 1; transition: transform .3s; }
+#ticket-next:enabled:hover::after { transform: translateX(3px); }
+#demo-note { font-size: .8rem; margin-top: .8rem; color: var(--crust); }
+@media(prefers-reduced-motion:no-preference) {
+  #pickup-ticket[open] { animation: unfold .48s cubic-bezier(.22,.76,.27,1); }
+  @keyframes unfold { from { opacity: 0; transform: translateY(20px) scale(.985); } }
+}
+@media(max-width: 800px) {
+  #pickup-ticket { width: min(34rem,96vw); height: min(49rem,96dvh); }
+  #pickup-ticket[open] { grid-template-columns: 100%; grid-template-rows: clamp(74px,14dvh,125px) minmax(0,1fr); }
+  .ticket-art { padding: 1rem var(--pad); justify-content: center; }
+  .ticket-art::before { background: linear-gradient(90deg,#211104bd,transparent); }
+  .ticket-art::after { inset: auto 0 -1px; height: 6px; width: 100%; background: radial-gradient(circle at 50% 100%, var(--flour) 4px, transparent 4.5px) 0 0 / 14px 6px; }
+  .ticket-art em { display: none; }
+  .ticket-head { padding-block: .55rem 0; }
+  .ticket-tail { padding-block: .9rem; }
+  .ticket-date { margin: .5rem 0 1rem; font-size: .86rem; }
+  .ticket-row { min-height: 4.4rem; }
+  .ticket-row h3 { font-size: 1.08rem; }
+  .ticket-row p { font-size: .79rem; }
+  #ticket-next { padding-inline: 1.1rem; font-size: .92rem; }
+  #demo-note { margin-top: .55rem; }
+}
+@media(max-width: 380px), (max-height: 700px) {
+  #pickup-ticket { --pad: 1rem; }
+  .ticket-row { min-height: 4.1rem; gap: .25rem; }
+  .ticket-head { padding-block: .3rem 0; }
+  .ticket-tail { padding-block: .6rem; }
+  .ticket-date { margin-bottom: .7rem; }
+  #ticket-title { font-size: 2rem; }
+}
+@media(max-height: 640px) and (max-width: 800px) {
+  #pickup-ticket[open] { grid-template-rows: minmax(0,1fr); }
+  .ticket-art { display: none; }
+}
+@media(max-height: 460px) {
+  #pickup-ticket[open] { grid-template-rows: minmax(0,1fr); }
+  .ticket-head { padding-block: 0; }
+  .ticket-tail { padding-block: .35rem; }
+  #demo-note { margin-top: .18rem; }
+  #ticket-next { padding-block: .6rem; }
+  .ticket-date { margin-block: .25rem .5rem; }
+}

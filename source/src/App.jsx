@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import ClickSpark from './components/reactbits/ClickSpark.jsx';
 import Hero from './sections/Hero.jsx';
-import System from './sections/System.jsx';
+
 import Orbits from './sections/Orbits.jsx';
 import Colophon from './sections/Colophon.jsx';
 
@@ -19,7 +19,8 @@ export default function App() {
       observed => {
         observed.forEach(e => {
           if (e.isIntersecting) {
-            e.target.classList.add('revealed');
+            // Row parity changes rewrite className. Keep the one-shot reveal separate.
+            e.target.dataset.revealed = '';
             io.unobserve(e.target);
           }
         });
@@ -44,7 +45,7 @@ export default function App() {
     >
       <main>
         <Hero />
-        <System />
+
         <Orbits />
         <Colophon />
       </main>

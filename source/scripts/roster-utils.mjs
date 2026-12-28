@@ -83,7 +83,7 @@ export const publicWorlds = [
     proofNote: 'Title and URL verified from the deployed showcase clone.',
   },
   {
-    folder: 'movie-library', title: 'Movie Library', externalHref: 'https://juanh-portfolio.netlify.app/movie_assistant/movie_assistant',
+    folder: 'movie-library', title: 'Movie Library',
     category: 'Workbench', premise: 'Keep favorite films organized by category in a personal movie library.',
     mood: 'A dark auditorium, a familiar EXIT sign, and rows of film posters.',
     motif: 'cinema', shape: 'screen', state: 'Web app',
@@ -120,7 +120,7 @@ export function readDeployArtifacts() {
       throw new Error(`Missing deployed index.html for ${world.folder}`);
     }
     const title = readPageTitle(world.folder);
-    const href = world.folder === '3d-model-viewer' ? `./${world.folder}/` : `${publicBaseUrl}/${world.folder}/`;
+    const href = `${publicBaseUrl}/${world.folder}/`;
     return {
       ...world,
       name: title,

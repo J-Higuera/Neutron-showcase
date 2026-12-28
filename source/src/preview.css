@@ -1,0 +1,47 @@
+/* Collection: retain the pulsar, bring authorship and a task into view. */
+:root { --dim:#b0bbd8; --accent:#a0b5ff; --faint:#929fbe; }
+.hero-frame {align-items:center;letter-spacing:0;padding:clamp(1rem,3vw,2.6rem) 5%;gap:1em}
+.signature {display:flex;align-items:center;gap:1rem;font:500 1rem var(--font-body);color:var(--dim)}
+.signature strong {font:700 1.33rem var(--font-display);color:var(--ink)}
+.signature span {border-left:1px solid var(--line-strong);padding-left:1rem}
+.discuss {display:inline-flex;align-items:center;gap:.75rem;border-radius:50px;text-decoration:none;font:500 1rem var(--font-body);background:linear-gradient(112deg,#8095e922,#a7bfff09);border:1px solid #9eb4fc61;color:#eef2ff;padding:.76rem 1.25rem;transition:background .2s,box-shadow .3s}
+.discuss:hover {box-shadow:0 0 30px #778eff32;background:#172038}
+.discuss span,.world-cta span {color:#afbeff;font-size:1.1em}
+.hero {padding-block:8rem}.hero-sub {max-width:35rem;text-wrap:balance}.hero-actions{margin-top:1.5rem}
+.hero-cta,.world-cta {letter-spacing:0;font:500 1rem var(--font-body);background:none;border:0}
+.hero-cta .inner-content,.world-cta .inner-content {background:#0b0e1a;border:1px solid #b1bfff44;border-radius:inherit;font-size:inherit;line-height:1.3}
+.hero-cta .inner-content{padding:.96rem 1.6rem}.world-cta .inner-content {padding:.86rem 1.15rem}
+.hero-cta:hover .inner-content,.world-cta:hover .inner-content{background:#171e36}
+.worlds {padding-top:clamp(2.75rem,7vh,6rem)}
+.section-title{letter-spacing:-.03em;text-wrap:balance;margin-bottom:1.4rem}
+.section-eyebrow,.world-index{text-transform:uppercase}.world-index{font-size:.8rem;letter-spacing:.13em}
+.routes,.world-actions {display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.routes button{cursor:pointer;border:1px solid var(--line-strong);border-radius:50px;color:var(--star);background:#0c0f18;padding:.76rem 1.18rem;font:500 .98rem var(--font-body);transition:background .24s}
+.routes button[aria-pressed=true]{background:var(--star);color:#080b17}
+.routes button:hover:not([aria-pressed=true]){background:#242c46}
+/* Share the tallest caption's space so switching never bumps the first card. */
+.path-status {display:grid;font-size:.94rem;margin:1rem 0 2rem;color:var(--dim)}
+.path-status span {grid-area:1/1}
+.path-status [aria-hidden=true] {visibility:hidden}
+.world-row{content-visibility:visible;scroll-margin-top:16px}
+.orbit-list::after {content:'';position:absolute;pointer-events:none;inset:0 0 0 0;z-index:-1;background:radial-gradient(ellipse at 50% 45%,#778aff12,transparent 65%) center top/100% 56rem repeat-y}
+.world-row::before{background:var(--star);box-shadow:0 0 0 5px #a6bbff09,0 0 23px 3px #688cff88}
+.world-row::after{content:'';position:absolute;top:50%;left:50%;width:31px;height:31px;pointer-events:none;border:1px solid #89abff38;transform:translate(-50%,-50%);border-radius:50%}
+@media(max-width:900px){.world-row::after{left:8px;top:calc(2rem + 4px);width:17px;height:17px}}
+.world-row .world-info {padding-left:1.25rem}.world-row.flip .world-info{padding-left:0;padding-right:1.25rem}
+.world-media {border-radius:16px;display:block;box-shadow:0 15px 65px #0008,0 0 72px #667ed912;background:radial-gradient(ellipse,#273963,#0c0d17);overflow:visible}
+.world-media img{border-radius:16px}.world-name {font-size:clamp(1.7rem,3vw,2.7rem);letter-spacing:-.025em;text-wrap:balance}
+.world-premise {font-size:1.07rem;text-wrap:pretty;margin-top:.85rem}
+.world-actions {margin:1.4rem 0 1.2rem;gap:1rem 1.3rem}
+.flip .world-actions {justify-content:flex-end}
+.build-note {border-top:1px solid var(--line-strong);padding-top:.4rem;line-height:1.55}
+.build-note summary {cursor:pointer;list-style:none;color:var(--star);font-size:.97rem;line-height:2.8rem}
+.build-note summary::-webkit-details-marker{display:none}.build-note summary::before{content:'+';font:1.2em var(--font-mono);color:var(--accent);padding-right:.68em}.build-note[open] summary::before{content:'−'}
+.build-note p{color:#d6ddf4;margin:.35em 0 .8em}.build-note p+p{color:var(--dim);font-size:.94rem}
+.build-note[open] div{animation:note-in .32s ease-out}@keyframes note-in{from{opacity:0;transform:translateY(-6px)}}
+.colophon-tag{margin-bottom:1rem}.colophon-mark{font-size:clamp(1.6rem,4vw,2.8rem)}.colophon-facts{justify-content:center;max-width:100%;overflow-wrap:anywhere}
+:focus-visible{outline:2px solid #f1c792;outline-offset:4px}
+@media(max-width:900px){.world-row .world-info,.world-row.flip .world-info{padding:0}.flip .world-actions{justify-content:flex-start}.world-row{padding-block:2rem}.world-row::before{top:2rem}.signature{align-items:flex-start;flex-direction:column;gap:.25rem}.signature span{padding:0;border:0;font-size:.85rem}.hero-foot span:first-child{display:block}.hero-foot{gap:8px;font-size:.61rem}}
+@media(max-width:600px){.signature strong{font-size:1.05rem}.signature span{font-size:.72rem}.hero-frame{gap:.4rem}.discuss{font-size:.83rem;gap:.4rem;padding:.72rem .85rem;white-space:nowrap}.hero-title{font-size:7.5vw}.hero-center{padding:0 1rem}.hero-kicker{letter-spacing:.09em;font-size:.66rem}.hero-sub{padding:1rem .5rem}.hero-foot span:last-child{display:none}.hero-foot{align-items:center}.hero-scrollcue i{height:20px}.worlds{padding-inline:5%}.routes{gap:6px}.routes button{font-size:.84rem;padding:.75rem .78rem}.world-row,.world-row.flip{padding-left:1.5rem;gap:1.3rem}.world-premise{font-size:1rem}.world-actions{gap:.5rem .85rem}.world-cta{font-size:.95rem}.enter{font-size:.88rem}.colophon-grid{padding:2rem 5%}.hero{padding-block:7rem}.hero-actions{margin-top:.8rem}}
+@media(max-width:355px){.signature span{max-width:120px}.discuss{font-size:.79rem;padding:.68rem}.world-name{font-size:1.52rem}.routes button{font-size:.735rem;padding:.72rem .58rem}}
+@media(prefers-reduced-motion:reduce){.worlds *,.hero *{animation:none!important;transition:none!important}.tilted-card-inner{transform:none!important}}

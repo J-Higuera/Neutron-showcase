@@ -76,12 +76,12 @@
     .to(heroLines, { yPercent: 0, duration: 1.15, stagger: 0.14 }, 0.1)
     .to(heroFades, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.09 }, 0.45);
 
-  /* entrance — first visit per tab session only, always skippable by its brevity */
+  /* First visit per tab. An opaque preview cannot remember visits; let the original entrance play. */
   const seen = (() => {
-    try { return sessionStorage.getItem("miga-entrance"); } catch { return "1"; }
+    try { return sessionStorage.getItem("miga-entrance"); } catch { return null; }
   })();
 
-  if (entrance && !seen) {
+  if (entrance && !seen && !location.hash) {
     const letters = entrance.querySelectorAll(".entrance-word span");
     const tag = entrance.querySelector(".entrance-tag");
     gsap.set(letters, { yPercent: 130 });

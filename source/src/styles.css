@@ -59,7 +59,14 @@ body.reveal-armed [data-reveal] {
   transform: translateY(16px);
   transition: opacity 0.55s ease-out, transform 0.55s ease-out;
 }
-body.reveal-armed [data-reveal].revealed {
+/* A pending row remains readable while the observer catches up to a jump. */
+body.reveal-armed .world-row[data-reveal] {
+  opacity: .72;
+  transform: translateY(10px);
+  transition-duration: .36s;
+}
+body.reveal-armed [data-reveal][data-revealed],
+body.reveal-armed [data-reveal]:focus-within {
   opacity: 1;
   transform: none;
 }
@@ -335,6 +342,7 @@ body.reveal-armed [data-reveal].revealed {
 
 /* orbital spine + alternating rows */
 .orbit-list {
+  overflow-anchor: none;
   position: relative;
   padding-left: 0;
 }
