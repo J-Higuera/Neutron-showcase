@@ -1,4 +1,4 @@
-Current build: `npm ci` then `npm run build` in `source/`. Gallery cards use `src/worlds.json` and `src/thumbs-manifest.json`; the historical generated roster is not the card data source. Deploy only the referenced root bundles, index, and current thumbnails from `dist/`, preserving sibling sites and notices. Movie Library is a self-contained sample with illustrated artwork.
+Current build: `npm ci` then `npm run build` in `source/`. Gallery cards use `src/worlds.json` and `src/thumbs-manifest.json`; the historical generated roster is not the card data source. Deploy only the referenced root bundles, index, and current thumbnails from `dist/`, preserving sibling sites and notices. Movie Library is a self-contained sample with title/year-matched poster thumbnails and optional illustrated covers.
 
 # Case study — PULSAR (the showcase landing, built 2026-08-07)
 

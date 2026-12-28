@@ -1,4 +1,4 @@
-import {matches,clean,key,merge,seed,coverPath} from './films.mjs';
+import {matches,clean,key,merge,seed,coverPath} from './films.mjs?v=posters1';
 const $=id=>document.getElementById(id);
 const store='movie-library.preview.v1';
 let films=seed.slice(),category='',editing=null,cover=0,opener;
@@ -60,17 +60,45 @@ function hide(){ $('editor').hidden=$('exchange').hidden=true;editing=null }
 function cancel(){hide();(opener?.isConnected?opener:$('add')).focus()}
 function setCover(img,row) {
   const src=coverPath(row);
+  img.onerror=src.startsWith('posters/') ? () => {
+    img.onerror=null;
+    img.src=src.replace('posters/','art/');
+  } : null;
   img.src=src;
 }
-function sample(){ setCover($('sample'),[$('title').value,$('year').value,'',cover]); }
-$('title').oninput=$('year').oninput=()=>{if(cover===12)sample()};
+const notes=[
+  "The slant of the red car carries your eye out of the crowded pink portrait and straight to the title.",
+  "The street folds upright behind the cast. The red title is the only thing in this blue city that feels level.",
+  "Orange and turquoise divide the city in two, but the large faces turn away from each other instead of meeting in the middle.",
+  "The robot fills almost the entire frame. The seated man between its arms is still the first face you notice.",
+  "The gun barrel replaces the O in John. At shelf size the title doubles as a target.",
+  "The fractures cut across the borders of three portraits, making the faces look like pieces of one broken surface.",
+  "The tight crop leaves just enough room for one diagonal claw. It reads almost like a line drawn under Logan’s expression.",
+  "The curve of the white lettering echoes the musician’s bent back. Even without a stage, the red space feels loud.",
+  "The red brushstrokes suggest stripes, while the blue title and scattered bills turn the white background into a flag.",
+  "The city sits far below the two figures. The sliver of roof at their feet does more to suggest danger than the skyline.",
+  "The fists point inward from every edge. The narrow yellow lettering above them leaves the bruised face almost nowhere to escape.",
+  "The white suit nearly disappears into the ice. A dark visor gives the eye a single place to land."
+];
+function sample(){
+  const row=[$('title').value.trim(),$('year').value.trim(),'',cover];
+  const match=coverPath([...row.slice(0,3),12]).match(/^posters\/(\d+)\.webp$/);
+  $('poster').hidden=!match || cover===12;
+  const note=$('art-note');
+  note.hidden=!match || cover!==12;
+  if(note.hidden)note.open=false;
+  note.querySelector('p').textContent=note.hidden?'':notes[Number(match[1])];
+  setCover($('sample'),row);
+}
+$('poster').onclick=()=>{cover=12;sample();$('cover').focus()};
+$('title').oninput=$('year').oninput=sample;
 function edit(f,from){
   hide();editing=f;opener=from;
   if(!$('notice').querySelector('button')) $('notice').replaceChildren();
   $('editor').hidden=false;$('remove').hidden=!f;$('error').textContent='';
   $('editLabel').textContent=f?'Edit film':'Add film';
   [$('title').value,$('year').value,$('genre').value,cover]=f||['','',category,12];
-  sample();$('title').focus({preventScroll:true});$('editor').scrollIntoView({block:'nearest'});
+  $('art-note').open=false;sample();$('title').focus({preventScroll:true});$('editor').scrollIntoView({block:'nearest'});
 }
 $('editor').oninput=()=>{$('error').textContent=''};
 $('cover').onclick=()=>{const old=$('sample').getAttribute('src');do{cover=(cover+1)%13}while(coverPath([$('title').value,$('year').value,'',cover])===old);sample()};

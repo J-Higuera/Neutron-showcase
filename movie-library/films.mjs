@@ -11,7 +11,7 @@ const normalize = s => s.normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]/
 export function coverPath([title,year,,choice]) {
   if (choice===12) {
     const index=seed.findIndex(([name,date])=>normalize(title)===normalize(name) && year===date);
-    if(index!==-1) return `art/${index}.webp`;
+    if(index!==-1) return `posters/${index}.webp`;
   }
   return `art/${choice===12?0:choice}.webp`;
 }

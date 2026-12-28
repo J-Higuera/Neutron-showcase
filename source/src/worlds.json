@@ -52,7 +52,7 @@
     "name": "Movie Library",
     "tag": "Film collection",
     "premise": "Search a collection by memory, change a cover or rescue a film you just deleted.",
-    "decision": "I paired the theater entrance with a searchable shelf of illustrated film covers. Search tolerates missing letters, and you can undo edits and deletions.",
+    "decision": "I paired the theater entrance with a searchable shelf of movie posters. Search tolerates missing letters, and you can undo edits and deletions.",
     "proof": "Search “bby drver”, delete the result and undo it. Export keeps your sample shelf portable without touching the live library."
   },
   {

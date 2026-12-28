@@ -23,7 +23,7 @@
         mq.addEventListener('change', release); window.releaseRailBoot = release;
     })();
     </script>
-    <link rel="stylesheet" href="library.css">
+    <link rel="stylesheet" href="library.css?v=posters1">
     <link rel="stylesheet" href="react-rail.css">
     <link rel="preload" href="react-rail.js?boot=2" as="script">
     <link rel="preload" href="velvet-night.webp" as="image" media="(prefers-reduced-motion: no-preference)">
@@ -59,7 +59,8 @@
           <div class="row"><label>Title<input maxlength="120" id="title" required placeholder="Film title"></label>
           <label>Year <small>optional</small><input maxlength="4" inputmode="numeric" id="year" placeholder="YYYY"></label>
           <label>Category<input maxlength="40" id="genre" list="options" placeholder="My films"></label><datalist id="options"></datalist></div>
-          <div class="row"><button id="cover">Change art</button><button id="cancel">Cancel</button><button class="primary" id="save">Save film</button><button id="remove">Delete</button></div>
+          <div class="row"><button id="cover">Change art</button><button id="poster" hidden>Use poster</button><button id="cancel">Cancel</button><button class="primary" id="save">Save film</button><button id="remove">Delete</button></div>
+          <details id="art-note" hidden><summary>Poster notes</summary><p></p></details>
           <p role="alert" id="error"></p>
         </div>
       </section>
@@ -74,5 +75,5 @@
       <p class="note">Select a film to edit its details or change the cover. <span>Sample collection · No changes to your live library.</span></p>
     </main>
     <footer>Website design &amp; development © 2025–2026 Juan Higuera · <a href="licenses.html">Artwork &amp; licenses</a></footer>
-    <script type="module" src="library.js"></script>
+    <script type="module" src="library.js?v=posters1"></script>
 </body></html>
