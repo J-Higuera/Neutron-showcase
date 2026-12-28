@@ -41,7 +41,7 @@ function WorldRow({ entry, index }) {
         </StarBorder>
       </div>
       <details className="build-note">
-        <summary>How I built it</summary>
+        <summary>How it works &amp; where it fits</summary>
         <div><p>{decision}</p><p>{proof}</p></div>
       </details>
     </div>

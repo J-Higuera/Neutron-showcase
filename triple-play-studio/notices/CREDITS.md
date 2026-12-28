@@ -1,4 +1,12 @@
-# Credits — Triple Play Studio v2 (React rebuild)
+# Triple Play Studio — inline portfolio
+
+The working examples use the credited original photography below, cropped to fit. The planner retains Motion Primitives Text Morph (MIT).
+
+## Earlier edition — Replay
+
+Original geometry and shader; play.webp is a transparent still of this sculpture. Ocean, garden and metal are original generated editorial illustrations (Neutron Online · Google). The project desk includes an adaptation of Motion Primitives Text Morph; MIT notice included in notices/motion-primitives-LICENSE.txt. This edition replaces the prior photographs and split-flap opening.
+
+## Earlier edition credits — Triple Play Studio v2 (React rebuild)
 
 - **Stack:** React 19, TypeScript, Vite 8, Tailwind CSS 4, Framer Motion 12
   (all MIT-licensed, installed with owner approval 2026-08-19). Built as a
