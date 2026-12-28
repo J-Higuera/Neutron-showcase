@@ -15,13 +15,15 @@
     <title>Site Showcase — 8 Worlds in Orbit</title>
     <script>
       // One-use handoff, not a referrer check. Preserve the query and history entry.
-      if (location.hash === '#portfolio-arrival') {
+      const lightArrival = location.hash === '#portfolio-arrival-light';
+      if (lightArrival || location.hash === '#portfolio-arrival') {
         try {
           history.replaceState(history.state, '', location.pathname + location.search);
           if (performance.getEntriesByType('navigation')[0]?.type === 'navigate' &&
               window === window.top && document.visibilityState === 'visible' &&
               !matchMedia('(prefers-reduced-motion: reduce)').matches) {
             document.documentElement.classList.add('portfolio-entry');
+            if (lightArrival) document.documentElement.classList.add('portfolio-light');
           }
         } catch { /* Unsupported navigation metadata: ordinary gallery entry. */ }
       }
@@ -37,11 +39,23 @@
         opacity: 1; transition: opacity .5s ease-in-out;
       }
       #portfolio-arrival.leaving { opacity: 0; }
-      #portfolio-arrival > i {
+      #portfolio-arrival i {
         box-sizing: border-box; width: min(72px, 18vw); aspect-ratio: 1;
         border-radius: 50%; border: 3px solid rgba(0, 255, 200, .15);
         border-top-color: #00eaff; border-right-color: #99ff00;
         animation: arrival-spin .9s linear infinite;
+      }
+      html.portfolio-light, .portfolio-light #portfolio-arrival { background: #edf8ff; }
+      .portfolio-light #portfolio-arrival .loader-inner {
+        display: flex; flex-direction: column; align-items: center; gap: 1rem;
+        padding: 1.25rem 1.75rem; background: #f1fbff; color: #0b2144;
+        box-shadow: 0 2px 14px #152e6721;
+      }
+      .portfolio-light #portfolio-arrival i {
+        border-color: #dce3e6; border-top-color: #143eaa; border-right-color: #8398a5;
+      }
+      @media (max-width: 600px) {
+        .portfolio-light #portfolio-arrival .loader-inner { padding: .9rem 1.4rem; }
       }
       @keyframes arrival-spin { to { transform: rotate(1turn); } }
       @media (max-width: 600px) { #portfolio-arrival { font-size: .9rem; } }
@@ -59,7 +73,12 @@
         const overlay = document.createElement('div');
         overlay.id = 'portfolio-arrival';
         overlay.setAttribute('role', 'status');
-        overlay.append(document.createElement('i'), 'Loading');
+        const content = lightArrival ? document.createElement('div') : overlay;
+        if (lightArrival) {
+          content.className = 'loader-inner';
+          overlay.append(content);
+        }
+        content.append(document.createElement('i'), 'Loading');
         root.before(overlay);
         root.inert = true;
         const listeners = new AbortController();
@@ -78,6 +97,7 @@
           clearTimeout(watchdog);
           listeners.abort();
           overlay.remove();
+          document.documentElement.classList.remove('portfolio-light');
           root.inert = false;
         }
         // Fail open if the entry module never mounts; do not treat unrelated errors as readiness.
